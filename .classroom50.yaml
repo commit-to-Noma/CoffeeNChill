@@ -1,0 +1,7 @@
+schema: "classroom50/repo-config/v1"
+classroom: "cldv6212"
+assignment: "cldv6212-poe"
+owner:
+  username: "MurisiAnesu"
+  id: 206531501
+  accepted_at: "2026-08-31T11:27:24Z"
