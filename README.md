@@ -2,4 +2,4 @@
 Nomathemba Ncube
 Constant Jehovah (CJ) Anesu
 Siphongo
-Michael Ezeh
+Mikoo Easy
