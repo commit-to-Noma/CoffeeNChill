@@ -19,7 +19,7 @@ namespace CoffeeNChill.Functions.Properties.Functions
 
         [Function("GetMenuItem")]
         public async Task<HttpResponseData> Run(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "menu/{category}/{id}")] HttpRequestData req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "menu/item/{category}/{id}")] HttpRequestData req,
             string category, string id)
         {
             var item = await _service.GetMenuItemByIdAsync(category, id);
