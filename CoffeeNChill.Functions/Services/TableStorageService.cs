@@ -3,7 +3,7 @@ using CoffeeNChill.Functions.Models;
 
 namespace CoffeeNChill.Functions.Services;
 
-public class TableStorageService
+public class TableStorageService : ITableStorageService
 {
     private readonly TableClient _tableClient;
 

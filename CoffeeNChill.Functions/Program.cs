@@ -7,7 +7,7 @@ using Microsoft.Extensions.Hosting;
 
 var builder = FunctionsApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<TableStorageService>();
+builder.Services.AddSingleton<ITableStorageService, TableStorageService>();
 
 builder.ConfigureFunctionsWebApplication();
 
