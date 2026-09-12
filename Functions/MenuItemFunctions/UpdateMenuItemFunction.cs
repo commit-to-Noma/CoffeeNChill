@@ -6,7 +6,7 @@ using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.Logging;
 
-namespace CoffeeNChill.Functions.Properties.Functions
+namespace CoffeeNChill.Functions.Functions.MenuItemFunctions
 {
     public class UpdateMenuItemFunction
     {
