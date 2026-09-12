@@ -18,12 +18,6 @@ cloud-enabled microservices platform. Part 1 lays the cloud foundation:
 - **Containerisation** — the Functions app is packaged as a standalone Docker
   image and published to Docker Hub.
 
-## Team
-
-| Name | Student Number | GitHub |
-|---|---|---|
-| _TODO_ | _TODO_ | _TODO_ |
-| _TODO_ | _TODO_ | _TODO_ |
 
 ## Architecture
 
