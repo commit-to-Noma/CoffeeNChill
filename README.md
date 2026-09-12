@@ -136,7 +136,14 @@ The app will start at `http://localhost:7065`.
 ```bash
 curl -X POST http://localhost:7065/api/menu \
   -H "Content-Type: application/json" \
-  -d "{\"Category\":\"Hot Drinks\",\"SKU\":\"COF-001\",\"Name\":\"Espresso\",\"Description\":\"Strong shot\",\"Price\":25.00,\"IsAvailable\":true}"
+  -d "{
+        \"Category\":\"Hot Drinks\",
+        \"SKU\":\"COF-001\",
+        \"Name\":\"Espresso\",
+        \"Description\":\"Strong shot\",
+        \"Price\":25.00,
+        \"IsAvailable\":true
+      }"
 ```
 
 **Example — partial update (price only):**
@@ -179,7 +186,7 @@ so it can be pointed at a different host without editing individual requests.
 ### Build the Functions image
 
 ```bash
-docker build -t <dockerhub_username>/coffeenchill-functions:v1.0 .
+docker build -t michael3z3/coffeenchill-functions:v1.0 .
 ```
 
 ### Run Azurite in its own container
@@ -191,13 +198,13 @@ docker run -p 10000:10000 -p 10001:10001 -p 10002:10002 mcr.microsoft.com/azure-
 ### Run the Functions container standalone
 
 ```bash
-docker run -p 7071:80 -e AzureWebJobsStorage="UseDevelopmentStorage=true" <dockerhub_username>/coffeenchill-functions:v1.0
+docker run -p 7071:80 -e AzureWebJobsStorage="UseDevelopmentStorage=true" michael3z3/coffeenchill-functions:v1.0
 ```
 
 ### Docker Hub
 
-- Functions image: _TODO — link to `coffeenchill-functions:v1.0` on Docker Hub_
-- Azurite image: _TODO — link to `coffeenchill-azurite:v1.0` on Docker Hub_
+- Functions image: _TODO — [michael3z3/coffeenchill-functions:v1.0](https://docker.com) (Live Public Cloud Image Registry Location)
+- Azurite image: _TODO — Upstream baseline referenced from official Microsoft container registry image path: [mcr.microsoft.com/azure-storage/azurite](https://docker.com)
 
 ## Video Demonstration
 
