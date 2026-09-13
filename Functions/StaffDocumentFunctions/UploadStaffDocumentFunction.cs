@@ -21,7 +21,7 @@ namespace CoffeeNChill.Functions.Properties.Functions
 
         [Function("UploadStaffDocument")]
         public async Task<IActionResult> Run(
-            [HttpTrigger(AuthorizationLevel.Function, "post", Route = "documents/upload")] HttpRequest req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "documents/upload")] HttpRequest req)
         {
             if (req.Form.Files.Count == 0)
             {
