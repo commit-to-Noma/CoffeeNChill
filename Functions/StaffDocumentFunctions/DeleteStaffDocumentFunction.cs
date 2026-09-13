@@ -20,7 +20,7 @@ namespace CoffeeNChill.Functions.Properties.Functions
 
         [Function("DeleteStaffDocument")]
         public async Task<IActionResult> Run(
-            [HttpTrigger(AuthorizationLevel.Function, "delete", Route = "documents/{fileName}")] HttpRequest req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "delete", Route = "documents/{fileName}")] HttpRequest req,
             string fileName)
         {
             var deleted = await _fileStorageService.DeleteDocumentAsync(fileName);
