@@ -1,0 +1,166 @@
+{
+  "info": {
+    "_postman_id": "8335a425-64c4-46bc-b20b-6dae4efa3a84",
+    "name": "CoffeeNChill",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58196309",
+    "_collection_link": "https://go.postman.co/collection/58196309-8335a425-64c4-46bc-b20b-6dae4efa3a84?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Menu By Category",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7071/api/menu/category/Hot%20Drinks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "menu",
+            "category",
+            "Hot%20Drinks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Menu Item",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7071/api/menu/Hot%20Drinks/COF-001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "menu",
+            "Hot%20Drinks",
+            "COF-001"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Menu Item",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n  \"Category\": \"Hot Drinks\",\r\n  \"SKU\": \"COF-001\",\r\n  \"Name\": \"Espresso\",\r\n  \"Description\": \"Strong shot\",\r\n  \"Price\": 25.00,\r\n  \"IsAvailable\": true\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:7071/api/menu",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "menu"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Menu Items",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7071/api/menu",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "menu"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Menu Item",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7071/api/menu/item/Hot%20Drinks/COF-001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "menu",
+            "item",
+            "Hot%20Drinks",
+            "COF-001"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Menu Item",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"Price\": 22.00\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:7071/api/menu/Hot%20Drinks/COF-001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "menu",
+            "Hot%20Drinks",
+            "COF-001"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
