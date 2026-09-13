@@ -161,6 +161,107 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "List Staff Documents",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7071/api/documents",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "documents"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload Staff Document",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "b8989ca1-5697-4bca-bde6-7faa8d47a0d1",
+              "src": "/C:/Users/emeris/cldv6212-cldv6212-poe-Group9/cleaning-procedure.txt"
+            },
+            {
+              "key": "directoryName",
+              "value": "manuals",
+              "type": "text",
+              "uuid": "bed34579-aa1e-427b-9386-14109019f07b"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:7071/api/documents/upload",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "documents",
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Download Staff Document ",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7071/api/documents/download/cleaning-procedure.txt",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "documents",
+            "download",
+            "cleaning-procedure.txt"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Staff Document",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7071/api/documents/cleaning-procedure.txt",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "documents",
+            "cleaning-procedure.txt"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
