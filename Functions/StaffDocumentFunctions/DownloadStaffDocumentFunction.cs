@@ -20,7 +20,7 @@ namespace CoffeeNChill.Functions.Properties.Functions
 
         [Function("DownloadStaffDocument")]
         public async Task<IActionResult> Run(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "documents")] HttpRequest req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "documents/download/{fileName}")] HttpRequest req,
             string fileName)
         {
             var document = await _fileStorageService.DownloadDocumentAsync(fileName);
