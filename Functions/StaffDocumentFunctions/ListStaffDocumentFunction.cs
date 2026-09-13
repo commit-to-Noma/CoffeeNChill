@@ -23,7 +23,7 @@ namespace CoffeeNChill.Functions.Properties.Functions
 
         [Function("ListStaffDocuments")]
         public async Task<IActionResult> Run(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "documents")] HttpRequest req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "documents")] HttpRequest req)
         {
             var documents = await _fileStorageService.GetaLLDocumentsAsync();
 
