@@ -192,7 +192,7 @@ docker build -t st10491804/coffeenchill-functions:v1.1 .
 ### Run Azurite in its own container
 
 ```bash
-docker run -d --name coffeenchill-azurite --network coffeenchill-network --restart unless-stopped -p 10000:10000 -p 10001:10001 -p 10002:10002 -v c:\azurite-docker-data:/data mcr.microsoft.com/azure-storage/azurite azurite --location /data --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck
+docker run -d --name coffeenchill-azurite --network coffeenchill-network --restart unless-stopped -p 10000:10000 -p 10001:10001 -p 10002:10002 -v c:\azurite-docker-data:/data st10491804/coffeenchill-azurite:v1.0 azurite --location /data --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck
 ```
 
 ### Run the Functions container standalone
@@ -204,7 +204,7 @@ docker run -d --name coffeenchill.functions --network coffeenchill-network -p 70
 ### Docker Hub
 
 - Functions image: https://hub.docker.com/r/st10491804/coffeenchill-functions (tag: v1.1) — includes fix for AuthorizationLevel on document endpoints (was Function, now Anonymous)
-- Azurite image: _TODO — Upstream baseline referenced from official Microsoft container registry image path: [mcr.microsoft.com/azure-storage/azurite](https://docker.com)
+- Azurite image: https://hub.docker.com/r/st10491804/coffeenchill-azurite (tag: v1.0) — retagged from the official Microsoft Azurite base image
 
 ## Video Demonstration
 
