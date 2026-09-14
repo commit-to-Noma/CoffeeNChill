@@ -186,7 +186,7 @@ so it can be pointed at a different host without editing individual requests.
 ### Build the Functions image
 
 ```bash
-docker build -t michael3z3/coffeenchill-functions:v1.0 .
+docker build -t st10491804/coffeenchill-functions:v1.1 .
 ```
 
 ### Run Azurite in its own container
@@ -198,12 +198,12 @@ docker run -d --name coffeenchill-azurite --network coffeenchill-network --resta
 ### Run the Functions container standalone
 
 ```bash
-docker run -d --name coffeenchill.functions --network coffeenchill-network -p 7071:80 -e AzureWebJobsStorage="DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://coffeenchill-azurite:10000/devstoreaccount1;QueueEndpoint=http://coffeenchill-azurite:10001/devstoreaccount1;TableEndpoint=http://coffeenchill-azurite:10002/devstoreaccount1;" michael3z3/coffeenchill-functions:v1.0
+docker run -d --name coffeenchill.functions --network coffeenchill-network -p 7071:80 -e AzureWebJobsStorage="DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://coffeenchill-azurite:10000/devstoreaccount1;QueueEndpoint=http://coffeenchill-azurite:10001/devstoreaccount1;TableEndpoint=http://coffeenchill-azurite:10002/devstoreaccount1;" st10491804/coffeenchill-functions:v1.1
 ```
 
 ### Docker Hub
 
-- Functions image: _TODO — [michael3z3/coffeenchill-functions:v1.0](https://docker.com) (Live Public Cloud Image Registry Location)
+- Functions image: https://hub.docker.com/r/st10491804/coffeenchill-functions (tag: v1.1) — includes fix for AuthorizationLevel on document endpoints (was Function, now Anonymous)
 - Azurite image: _TODO — Upstream baseline referenced from official Microsoft container registry image path: [mcr.microsoft.com/azure-storage/azurite](https://docker.com)
 
 ## Video Demonstration
