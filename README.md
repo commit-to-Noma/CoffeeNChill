@@ -206,12 +206,9 @@ docker run -d --name coffeenchill.functions --network coffeenchill-network -p 70
 - Functions image: https://hub.docker.com/r/st10491804/coffeenchill-functions (tag: v1.1) — includes fix for AuthorizationLevel on document endpoints (was Function, now Anonymous)
 - Azurite image: https://hub.docker.com/r/st10491804/coffeenchill-azurite (tag: v1.0) — retagged from the official Microsoft Azurite base image
 
-## Video Demonstration
+## Video Demonstration Link
 
-_TODO — unlisted YouTube link demonstrating:_
-- _Running both containers via `docker run`_
-- _Successful execution of the Postman collection_
-- _A walkthrough of the code architecture and design decisions_
+https://youtu.be/NKi6Atl44rE
 
 ## Team Contributions
 
