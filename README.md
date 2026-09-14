@@ -117,7 +117,7 @@ func start
 
 Or run/debug directly from Visual Studio (F5 / Ctrl+F5).
 
-The app will start at `http://localhost:7065`.
+The app will start at `http://localhost:7071`.
 
 ## API Endpoints
 
@@ -134,7 +134,7 @@ The app will start at `http://localhost:7065`.
 
 **Example — create a menu item:**
 ```bash
-curl -X POST http://localhost:7065/api/menu \
+curl -X POST http://localhost:7071/api/menu \
   -H "Content-Type: application/json" \
   -d "{
         \"Category\":\"Hot Drinks\",
@@ -148,7 +148,7 @@ curl -X POST http://localhost:7065/api/menu \
 
 **Example — partial update (price only):**
 ```bash
-curl -X PUT http://localhost:7065/api/menu/Hot%20Drinks/COF-001 \
+curl -X PUT http://localhost:7071/api/menu/Hot%20Drinks/COF-001 \
   -H "Content-Type: application/json" \
   -d "{\"Price\":22.00}"
 ```
@@ -164,21 +164,21 @@ curl -X PUT http://localhost:7065/api/menu/Hot%20Drinks/COF-001 \
 
 **Example — upload a document:**
 ```bash
-curl -X POST http://localhost:7065/api/documents/upload \
+curl -X POST http://localhost:7071/api/documents/upload \
   -F "file=@C:\path\to\file.pdf" \
   -F "directoryName=manuals"
 ```
 
 **Example — download a document:**
 ```bash
-curl -i http://localhost:7065/api/documents/download/file.pdf --output file.pdf
+curl -i http://localhost:7071/api/documents/download/file.pdf --output file.pdf
 ```
 
 ## Postman Collection
 
 A Postman collection covering every endpoint above is available at
 [`/docs/CoffeeNChill.postman_collection.json`](./docs/CoffeeNChill.postman_collection.json).
-It uses a `{{baseUrl}}` collection variable (default `http://localhost:7065`)
+It uses a `{{baseUrl}}` collection variable (default `http://localhost:7071`)
 so it can be pointed at a different host without editing individual requests.
 
 ## Docker
@@ -212,6 +212,13 @@ _TODO — unlisted YouTube link demonstrating:_
 - _Running both containers via `docker run`_
 - _Successful execution of the Postman collection_
 - _A walkthrough of the code architecture and design decisions_
+
+## Team Contributions
+
+- **Sipho Chigwida (ST10488110)** — Menu Management: Azure Table Storage functions (Create, Read, Update, Delete, category filtering)
+- **Anesu Murisi (ST10492047)** — Staff Document Management: Azure Blob Storage functions (Upload, List, Download, Delete)
+- **Michael Ezeh (ST10467429)** — Docker containerisation, Dockerfile, Docker Hub publishing
+- **Nomathemba Ncube (ST10491804)** — Testing (Postman collection covering all endpoints), documentation, README, bug fixes (AuthorizationLevel and syntax error fixes on document functions), and video demonstration
 
 ## Known Deviations from the Brief
 
