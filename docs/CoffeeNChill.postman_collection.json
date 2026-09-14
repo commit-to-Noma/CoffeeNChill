@@ -16,12 +16,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:7071/api/menu/category/Hot%20Drinks",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/menu/category/Hot%20Drinks",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "menu",
@@ -41,17 +39,15 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:7071/api/menu/Hot%20Drinks/COF-001",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/COF-999",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "menu",
             "Hot%20Drinks",
-            "COF-001"
+            "COF-999"
           ]
         }
       },
@@ -67,15 +63,13 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": " {\r\n  \"Category\": \"Hot Drinks\",\r\n  \"SKU\": \"COF-001\",\r\n  \"Name\": \"Espresso\",\r\n  \"Description\": \"Strong shot\",\r\n  \"Price\": 25.00,\r\n  \"IsAvailable\": true\r\n}"
+          "raw": " {\r\n  \"Category\": \"Hot Drinks\",\r\n  \"SKU\": \"COF-999\",\r\n  \"Name\": \"Espresso\",\r\n  \"Description\": \"Strong shot\",\r\n  \"Price\": 25.00,\r\n  \"IsAvailable\": true\r\n}"
         },
         "url": {
-          "raw": "http://localhost:7071/api/menu",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/menu",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "menu"
@@ -93,12 +87,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:7071/api/menu",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/menu",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "menu"
@@ -116,18 +108,16 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:7071/api/menu/item/Hot%20Drinks/COF-001",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/menu/item/Hot%20Drinks/COF-999",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "menu",
             "item",
             "Hot%20Drinks",
-            "COF-001"
+            "COF-999"
           ]
         }
       },
@@ -146,17 +136,15 @@
           "raw": "{\r\n  \"Price\": 22.00\r\n}"
         },
         "url": {
-          "raw": "http://localhost:7071/api/menu/Hot%20Drinks/COF-001",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/COF-999",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "menu",
             "Hot%20Drinks",
-            "COF-001"
+            "COF-999"
           ]
         }
       },
@@ -168,12 +156,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:7071/api/documents",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/documents",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "documents"
@@ -205,12 +191,10 @@
           ]
         },
         "url": {
-          "raw": "http://localhost:7071/api/documents/upload",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/documents/upload",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "documents",
@@ -226,12 +210,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:7071/api/documents/download/cleaning-procedure.txt",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/documents/download/cleaning-procedure.txt",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "documents",
@@ -248,12 +230,10 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:7071/api/documents/cleaning-procedure.txt",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/documents/cleaning-procedure.txt",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "documents",
@@ -262,6 +242,36 @@
         }
       },
       "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
     }
   ]
 }
