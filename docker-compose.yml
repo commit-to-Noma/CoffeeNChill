@@ -18,7 +18,7 @@ services:
 
   # CoffeeNChill Azure Functions App (Docker Hub v2.0 Image)
   coffeenchill-functions:
-    image: <your-dockerhub-username>/coffeenchill-functions:v2.0
+    image: st10491804/coffeenchill-functions:v2.0
     container_name: coffeenchill-functions-app
     restart: always
     ports:

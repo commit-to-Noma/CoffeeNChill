@@ -209,6 +209,17 @@ docker run -d --name coffeenchill-functions --network coffeenchill-network -p 70
 
 https://youtu.be/NKi6Atl44rE
 
+## Part 2 - Person 2 Deliverables & Implementation Details
+
+### Queue Trigger & Order Tracking (`ProcessOrderQueue`)
+- **Queue Processor**: Created `ProcessOrderQueue.cs` with `[QueueTrigger("order-processing-queue")]` attribute to process orders asynchronously.
+- **Table Storage Integration**: Created `OrderEntity.cs` mapping orders to the `Orders` Azure Table with `PartitionKey` (`OrderDate`) and `RowKey` (`OrderId`).
+- **Status Lifecycle Simulation**: Simulated order preparation progression (`Received` -> `Preparing` -> `Ready` -> `Collected`).
+- **Poison Message Configuration**: Added queue extension settings to `host.json` (`maxDequeueCount: 5`) to route failed messages to `order-processing-queue-poison`.
+
+### Container Orchestration
+- Configured `docker-compose.yml` linking local Azurite storage services (Blob, Queue, Table) with the `v2.0` Docker Hub Azure Functions container.
+
 ## Team Contributions
 
 - **Sipho Chigwida (ST10488110)** — Menu management: Azure Table Storage functions (create, read, update, delete, category filtering)
