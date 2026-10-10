@@ -1,87 +1,73 @@
-﻿using System.Text.Json;
-using Azure.Data.Tables;
+using System.Text.Json;
+using CoffeeNChill.Functions.Properties.Interfaces;
 using CoffeeNChill.Functions.Properties.Models;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
 
-namespace CoffeeNChill.Functions
+namespace CoffeeNChill.Functions.Properties.Functions
 {
     public class ProcessOrderQueue
     {
+        private readonly IOrderTableService _orderTableService;
         private readonly ILogger<ProcessOrderQueue> _logger;
-        private readonly TableClient _tableClient;
 
-        public ProcessOrderQueue(ILogger<ProcessOrderQueue> logger)
+        public ProcessOrderQueue(IOrderTableService orderTableService, ILogger<ProcessOrderQueue> logger)
         {
+            _orderTableService = orderTableService;
             _logger = logger;
-
-            string connectionString = Environment.GetEnvironmentVariable("AzureWebJobsStorage")
-                ?? "UseDevelopmentStorage=true";
-
-            _tableClient = new TableClient(connectionString, "Orders");
-            _tableClient.CreateIfNotExists();
         }
 
         [Function("ProcessOrderQueue")]
         public async Task Run(
-            [QueueTrigger("order-processing-queue", Connection = "AzureWebJobsStorage")] string messageText)
+            [QueueTrigger("order-processing-queue", Connection = "AzureWebJobsStorage")] string queueMessage)
         {
-            _logger.LogInformation($"[ProcessOrderQueue] Received message: {messageText}");
+            _logger.LogInformation("Queue message received: {QueueMessage}", queueMessage);
 
             try
             {
-                // Deserialize the OrderMessage payload sent by Person 1's producer
-                var order = JsonSerializer.Deserialize<OrderMessage>(messageText, new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                });
+                // Deserialization: JSON queue message -> Order object
+                Order? order = JsonSerializer.Deserialize<Order>(queueMessage,
+                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
-                if (order == null || string.IsNullOrWhiteSpace(order.OrderId))
-                {
-                    _logger.LogError("[ProcessOrderQueue] Invalid payload or missing OrderId.");
-                    return;
-                }
+                if (order == null)
+                    throw new InvalidOperationException("Queue message could not be deserialized into an Order.");
 
-                // PartitionKey based on order date
-                string partitionKey = order.OrderTimestamp.ToString("yyyy-MM-dd");
+                if (string.IsNullOrWhiteSpace(order.OrderId))
+                    throw new InvalidOperationException("Queue message does not contain a valid OrderId.");
 
-                var entity = new OrderEntity
+                string partitionKey = order.OrderTimestamp.UtcDateTime.ToString("yyyy-MM-dd");
+
+                var orderEntity = new OrderEntity
                 {
                     PartitionKey = partitionKey,
                     RowKey = order.OrderId,
+                    OrderId = order.OrderId,
                     CustomerName = order.CustomerName,
                     SelectedItemSKUs = JsonSerializer.Serialize(order.SelectedItemSKUs),
                     TotalPrice = Convert.ToDouble(order.TotalPrice),
                     OrderTimestamp = order.OrderTimestamp,
-                    Status = "Received"
+                    Status = "Received",
+                    LastUpdated = DateTimeOffset.UtcNow
                 };
 
-                // Step 1: Initial state -> Received
-                await _tableClient.UpsertEntityAsync(entity);
-                _logger.LogInformation($"[Order {order.OrderId}] Status: Received");
+                await _orderTableService.CreateOrderAsync(orderEntity);
+                _logger.LogInformation("Order {OrderId} status: Received.", order.OrderId);
 
-                // Step 2: Transition -> Preparing
                 await Task.Delay(2000);
-                entity.Status = "Preparing";
-                await _tableClient.UpsertEntityAsync(entity);
-                _logger.LogInformation($"[Order {order.OrderId}] Status: Preparing");
+                await _orderTableService.UpdateOrderStatusAsync(partitionKey, order.OrderId, "Preparing");
+                _logger.LogInformation("Order {OrderId} status: Preparing.", order.OrderId);
 
-                // Step 3: Transition -> Ready
-                await Task.Delay(3000);
-                entity.Status = "Ready";
-                await _tableClient.UpsertEntityAsync(entity);
-                _logger.LogInformation($"[Order {order.OrderId}] Status: Ready");
-
-                // Step 4: Transition -> Collected
                 await Task.Delay(2000);
-                entity.Status = "Collected";
-                await _tableClient.UpsertEntityAsync(entity);
-                _logger.LogInformation($"[Order {order.OrderId}] Status: Collected");
+                await _orderTableService.UpdateOrderStatusAsync(partitionKey, order.OrderId, "Ready");
+                _logger.LogInformation("Order {OrderId} status: Ready.", order.OrderId);
+
+                await Task.Delay(2000);
+                await _orderTableService.UpdateOrderStatusAsync(partitionKey, order.OrderId, "Collected");
+                _logger.LogInformation("Order {OrderId} status: Collected.", order.OrderId);
             }
             catch (Exception ex)
             {
-                _logger.LogError($"[ProcessOrderQueue] Error processing order: {ex.Message}");
-                // Re-throw exception so Azure Functions handles retries and poison queue routing
+                _logger.LogError(ex, "Failed to process queue message: {QueueMessage}", queueMessage);
                 throw;
             }
         }

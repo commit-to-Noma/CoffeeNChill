@@ -11,13 +11,12 @@ builder.ConfigureFunctionsWebApplication();
 
 var connectionString = builder.Configuration["AzureWebJobsStorage"] ?? "UseDevelopmentStorage=true";
 
-// Table storage (menu items)
+// Register services for Dependency Injection
 builder.Services.AddSingleton<ITableStorageService>(_ => new TableStorageService(connectionString));
-
-// File share storage (staff documents)
 builder.Services.AddSingleton<IFileStorageService>(_ => new FileStorageService(connectionString));
 
-// Queue storage (order-processing-queue producer)
-builder.Services.AddSingleton<IQueueStorageService>(_ => new QueueStorageService(connectionString));
+// Part 2
+builder.Services.AddSingleton<IOrderQueueService, OrderQueueService>();
+builder.Services.AddSingleton<IOrderTableService, OrderTableService>();
 
 builder.Build().Run();
