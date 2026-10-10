@@ -9,4 +9,14 @@ services:
       - --blobHost 0.0.0.0
       - --queueHost 0.0.0.0
       - --tableHost 0.0.0.0
+      - --location /data
+      - --skipApiVersionCheck
+    ports:
+      - "10000:10000"   # Blob service
+      - "10001:10001"   # Queue service
+      - "10002:10002"   # Table service
+    volumes:
+      - azurite-data:/data
+    networks:
+      - coffeenchill-network
 
