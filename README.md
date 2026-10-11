@@ -57,13 +57,13 @@ CoffeeNChill is a campus canteen management system being modernised into a cloud
 
 ### Staff Document Storage
 
-The assignment brief specifies an Azure File Share (`staff-docs`) for staff document storage. During local development, we found that **Azurite** — the local Azure Storage emulator — supports Blob, Queue, and Table services, but not Azure File Shares.
+The assignment brief specifies an Azure File Share (`staff-docs`) for staff document storage. During local development, we found that **Azurite** — the local Azure Storage emulator — supports Blob Storage but does not support Azure File Share emulation.
 
-To keep local development and testing fully functional against Azurite, staff document storage was implemented using **Azure Blob Storage** instead. The same logical container name (`staff-docs`) is preserved, and upload/list/download/delete behaviour is maintained through virtual directory paths encoded in the blob name, for example `manuals/cleaning-guide.pdf`.
+To keep local development and testing fully functional against Azurite, staff document storage was implemented using **Azure Blob Storage** instead. The same logical container name (`staff-docs`) is preserved.
 
 ### Partial Updates on `UpdateMenuItem`
 
-`UpdateMenuItem` supports partial updates, so a client can send only the field(s) they want to change, for example `{"Price": 30.00}`. Any omitted fields keep their existing stored values. The incoming request is merged with the existing entity at the function layer before validation and persistence.
+`UpdateMenuItem` supports partial updates, so a client can send only the field(s) they want to change, for example `{"Price": 30.00}`. Any omitted fields keep their existing stored values. The incoming JSON is merged with the existing entity before it is saved.
 
 ## Prerequisites
 
@@ -77,7 +77,7 @@ To keep local development and testing fully functional against Azurite, staff do
 
 ### 1. Start Azurite
 
-Azurite must be started with `--skipApiVersionCheck`. Newer versions of the Azure Storage SDK default to a REST API version that some Azurite builds may not recognise, which can otherwise cause storage calls to fail with `InvalidHeaderValue`.
+Azurite must be started with `--skipApiVersionCheck`. Newer versions of the Azure Storage SDK default to a REST API version that some Azurite builds may not recognise, which can otherwise cause storage requests to fail.
 
 ```bash
 azurite --location C:\azurite --debug C:\azurite\debug.log --skipApiVersionCheck
@@ -175,6 +175,27 @@ curl -X POST http://localhost:7071/api/documents/upload \
 curl -i http://localhost:7071/api/documents/download/file.pdf --output file.pdf
 ```
 
+### Order Processing (Queue-Based)
+
+| Method | Route               | Description                                      |
+|--------|----------------------|---------------------------------------------------|
+| POST   | /api/orders/queue    | Submit a new order for asynchronous processing    |
+
+Orders are accepted immediately (`202 Accepted`) and processed asynchronously via an Azure Storage Queue (`order-processing-queue`). A queue-triggered function picks up the message and progresses the order through the status lifecycle: `Received` → `Preparing` → `Ready` → `Collected`, persisting each status to the `Orders` Azure Table (PartitionKey: order date, RowKey: OrderId).
+
+Example — queue a new order:
+
+```bash
+curl -X POST http://localhost:7071/api/orders/queue \
+  -H "Content-Type: application/json" \
+  -d "{
+        \"orderId\":\"ORD-1001\",
+        \"customerName\":\"Noma Ncube\",
+        \"selectedItemSKUs\":[\"CAP-001\",\"MUF-003\"],
+        \"totalPrice\":89.50
+      }"
+```
+
 ## Postman Collection
 
 A Postman collection covering every endpoint above is available at [`/docs/CoffeeNChill.postman_collection.json`](./docs/CoffeeNChill.postman_collection.json).
@@ -198,6 +219,24 @@ docker run -d --name coffeenchill-azurite --network coffeenchill-network --resta
 
 ```bash
 docker run -d --name coffeenchill-functions --network coffeenchill-network -p 7071:80 -e AzureWebJobsStorage="DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqF...;BlobEndpoint=http://coffeenchill-azurite:10000/devstoreaccount1;QueueEndpoint=http://coffeenchill-azurite:10001/devstoreaccount1;TableEndpoint=http://coffeenchill-azurite:10002/devstoreaccount1" st10491804/coffeenchill-functions:v1.1
+```
+
+### Running with Docker Compose (Part 2)
+
+The full stack (Azurite + Functions app, pulling the published v2.0 image from Docker Hub) can now be started with a single command:
+
+```bash
+docker-compose up -d
+```
+
+This starts:
+- `coffeenchill-azurite` — Blob (10000), Queue (10001), Table (10002)
+- `coffeenchill-functions-app` — Functions host at `http://localhost:7071`, pulling `michael3z3/coffeenchill-functions:v2.0` from Docker Hub
+
+To stop everything:
+
+```bash
+docker-compose down
 ```
 
 ## Docker Hub
