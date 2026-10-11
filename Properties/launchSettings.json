@@ -2,7 +2,7 @@
   "profiles": {
     "CoffeeNChill.Functions": {
       "commandName": "Project",
-      "commandLineArgs": "--port 7065",
+      "commandLineArgs": "--port 7221",
       "launchBrowser": false
     }
   }
