@@ -24,13 +24,26 @@ namespace CoffeeNChill.Functions.Properties.Functions
             [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "menu")] HttpRequestData req)
         {
             var body = await req.ReadAsStringAsync();
-            var request = JsonSerializer.Deserialize<CreateMenuItemRequest>(body ?? "",
-                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (string.IsNullOrWhiteSpace(body))
+                return await BadRequest(req, "Request body is empty.");
+
+            CreateMenuItemRequest? request;
+            try
+            {
+                request = JsonSerializer.Deserialize<CreateMenuItemRequest>(body,
+                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            }
+            catch (JsonException ex)
+            {
+                _logger.LogWarning(ex, "Failed to deserialize CreateMenuItemRequest");
+                return await BadRequest(req, "Invalid JSON in request body.");
+            }
 
             if (request is null)
                 return await BadRequest(req, "Invalid request body.");
 
-            var validationError = Validate(request);
+            var validationError = Validate(request);    
+
             if (validationError is not null)
                 return await BadRequest(req, validationError);
 

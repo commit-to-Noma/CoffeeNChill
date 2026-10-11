@@ -21,7 +21,8 @@ namespace CoffeeNChill.Functions.Properties.Services
             var entity = new MenuItem
             {
                 PartitionKey = request.Category,
-                RowKey = request.SKU,
+                // Use a generated unique RowKey to avoid EntityAlreadyExists when SKU collides
+                RowKey = Guid.NewGuid().ToString(),
                 Name = request.Name,
                 Description = request.Description,
                 Price = request.Price,
