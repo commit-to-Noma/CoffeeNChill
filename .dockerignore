@@ -2,6 +2,9 @@
 .vs/
 .vscode/
 
+#This is to temporarily ignore the dockercompose file during the first build and uploading of the docker image
+docker-compose.yml
+
 # Build output
 bin/
 obj/

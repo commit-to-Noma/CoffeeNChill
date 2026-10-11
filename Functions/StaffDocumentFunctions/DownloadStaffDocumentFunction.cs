@@ -1,4 +1,4 @@
-﻿using CoffeeNChill.Functions.Properties.Interfaces;
+using CoffeeNChill.Functions.Properties.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;

@@ -1,76 +1,75 @@
 # CoffeeNChill Canteen Management System — Part 1
 
-**Module:** Cloud Development B (CLDV6212/w)
+**Module:** Cloud Development B (CLDV6212/w)  
 **Assessment:** Portfolio of Evidence — Part 1 (Azure Functions, Tables, Files & Docker Hub)
 
 ## Overview
 
-CoffeeNChill is a campus canteen management system being modernised into a
-cloud-enabled microservices platform. Part 1 lays the cloud foundation:
+CoffeeNChill is a campus canteen management system being modernised into a cloud-enabled microservices platform. Part 1 lays the cloud foundation:
 
-- **Menu management** — Azure Table Storage, accessed via HTTP-triggered Azure
-  Functions, replacing paper menus and chalkboards.
-- **Staff document management** — centralised storage for operational
-  documents (recipe sheets, cleaning manuals, health & safety policies),
-  replacing the filing cabinet.
-- **Local emulation** — all storage is emulated locally with Azurite so the
-  system can be developed and tested without an Azure subscription.
-- **Containerisation** — the Functions app is packaged as a standalone Docker
-  image and published to Docker Hub.
-
+- **Menu management** — Azure Table Storage accessed through HTTP-triggered Azure Functions, replacing paper menus and chalkboards.
+- **Staff document management** — centralised storage for operational documents such as recipe sheets, cleaning manuals, and health & safety policies.
+- **Local development with Azurite** — the system can be developed and tested locally without an Azure subscription.
+- **Containerisation** — the Functions app is packaged as a Docker image and published to Docker Hub.
 
 ## Architecture
 
+```text
+┌───────────────────────────┐
+│   Azure Functions Host    │
+│ (CoffeeNChill.Functions)  │
+│                           │
+│ Menu Functions ───────────┼──▶ Azure Table Storage
+│ (Create/Read/Update/     │     (MenuItems table)
+│  Delete/Category filter)  │
+│                           │
+│ Document Functions ───────┼──▶ Azure Blob Storage
+│ (Upload/List/Download/   │     (staff-docs container)
+│  Delete)                  │
+└───────────────────────────┘
+            │
+            ▼
+   Azurite (local storage emulator)
+   Blob:  http://127.0.0.1:10000
+   Queue: http://127.0.0.1:10001
+   Table: http://127.0.0.1:10002
 ```
-                ┌───────────────────────────┐
-                │   Azure Functions Host     │
-                │  (CoffeeNChill.Functions)  │
-                │                            │
-                │  Menu Functions ───────────┼──▶ Azure Table Storage
-                │  (Create/Read/Update/      │     (MenuItems table)
-                │   Delete/Category filter)  │
-                │                            │
-                │  Document Functions ───────┼──▶ Azure Blob Storage
-                │  (Upload/List/Download/    │     (staff-docs container)
-                │   Delete)                  │
-                └───────────────────────────┘
-                            │
-                            ▼
-                  Azurite (local storage emulator)
-                  Blob:  http://127.0.0.1:10000
-                  Queue: http://127.0.0.1:10001
-                  Table: http://127.0.0.1:10002
-```
+
+## Features
+
+### Menu Management
+
+- Create menu items
+- List all menu items
+- Filter menu items by category
+- Retrieve a single menu item
+- Update menu items with partial update support
+- Delete menu items
+
+### Staff Document Management
+
+- Upload staff documents
+- List uploaded documents
+- Download documents
+- Delete documents
 
 ## Design Decisions
 
-### Staff Document Storage: Blob Storage instead of Azure File Share
+### Staff Document Storage
 
-The assignment brief specifies an Azure File Share (`staff-docs`) for staff
-document storage. During local development we found that **Azurite** — the
-local Azure Storage emulator — only supports the Blob, Queue, and Table
-services; it does not emulate Azure File Shares (see the official support
-matrix: https://github.com/Azure/Azurite).
+The assignment brief specifies an Azure File Share (`staff-docs`) for staff document storage. During local development, we found that **Azurite** — the local Azure Storage emulator — supports Blob, Queue, and Table services, but not Azure File Shares.
 
-To keep local development and testing fully functional against Azurite, we
-implemented staff document storage using **Azure Blob Storage** instead,
-using the same logical container name (`staff-docs`) and preserving identical
-Upload/List/Download/Delete behaviour via virtual "directory" paths encoded
-in the blob name (e.g. `manuals/cleaning-guide.pdf`).
+To keep local development and testing fully functional against Azurite, staff document storage was implemented using **Azure Blob Storage** instead. The same logical container name (`staff-docs`) is preserved, and upload/list/download/delete behaviour is maintained through virtual directory paths encoded in the blob name, for example `manuals/cleaning-guide.pdf`.
 
-### Partial updates on `UpdateMenuItem`
+### Partial Updates on `UpdateMenuItem`
 
-`UpdateMenuItem` supports partial updates — a client can send only the
-field(s) they want to change (e.g. `{"Price": 30.00}`) and any omitted
-fields keep their existing stored value. This is handled by merging the
-incoming request over the existing entity at the Function layer before
-validation and persistence.
+`UpdateMenuItem` supports partial updates, so a client can send only the field(s) they want to change, for example `{"Price": 30.00}`. Any omitted fields keep their existing stored values. The incoming request is merged with the existing entity at the function layer before validation and persistence.
 
 ## Prerequisites
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download)
 - [Azure Functions Core Tools v4](https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local)
-- [Node.js](https://nodejs.org/) (required by Azurite)
+- [Node.js](https://nodejs.org/) — required by Azurite
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - Azurite: `npm install -g azurite`
 
@@ -78,16 +77,14 @@ validation and persistence.
 
 ### 1. Start Azurite
 
-Azurite must be started with `--skipApiVersionCheck` — newer versions of the
-Azure Storage SDKs default to a REST API version that this build of Azurite
-does not yet recognise, which otherwise causes storage calls to fail with
-`InvalidHeaderValue`.
+Azurite must be started with `--skipApiVersionCheck`. Newer versions of the Azure Storage SDK default to a REST API version that some Azurite builds may not recognise, which can otherwise cause storage calls to fail with `InvalidHeaderValue`.
 
 ```bash
 azurite --location C:\azurite --debug C:\azurite\debug.log --skipApiVersionCheck
 ```
 
 This starts:
+
 - Blob service at `http://127.0.0.1:10000`
 - Queue service at `http://127.0.0.1:10001`
 - Table service at `http://127.0.0.1:10002`
@@ -115,9 +112,9 @@ dotnet build
 func start
 ```
 
-Or run/debug directly from Visual Studio (F5 / Ctrl+F5).
+Or run/debug directly from Visual Studio using F5 or Ctrl+F5.
 
-The app will start at `http://localhost:7065`.
+The app will start at `http://localhost:7071`.
 
 ## API Endpoints
 
@@ -133,8 +130,9 @@ The app will start at `http://localhost:7065`.
 | DELETE | `/api/menu/{category}/{id}` | Delete a menu item |
 
 **Example — create a menu item:**
+
 ```bash
-curl -X POST http://localhost:7065/api/menu \
+curl -X POST http://localhost:7071/api/menu \
   -H "Content-Type: application/json" \
   -d "{
         \"Category\":\"Hot Drinks\",
@@ -147,8 +145,9 @@ curl -X POST http://localhost:7065/api/menu \
 ```
 
 **Example — partial update (price only):**
+
 ```bash
-curl -X PUT http://localhost:7065/api/menu/Hot%20Drinks/COF-001 \
+curl -X PUT http://localhost:7071/api/menu/Hot%20Drinks/COF-001 \
   -H "Content-Type: application/json" \
   -d "{\"Price\":22.00}"
 ```
@@ -157,29 +156,29 @@ curl -X PUT http://localhost:7065/api/menu/Hot%20Drinks/COF-001 \
 
 | Method | Route | Description |
 |---|---|---|
-| POST | `/api/documents/upload` | Upload a staff document (multipart/form-data) |
+| POST | `/api/documents/upload` | Upload a staff document (`multipart/form-data`) |
 | GET | `/api/documents` | List all staff documents |
 | GET | `/api/documents/download/{fileName}` | Download a staff document |
 | DELETE | `/api/documents/{fileName}` | Delete a staff document |
 
 **Example — upload a document:**
+
 ```bash
-curl -X POST http://localhost:7065/api/documents/upload \
+curl -X POST http://localhost:7071/api/documents/upload \
   -F "file=@C:\path\to\file.pdf" \
   -F "directoryName=manuals"
 ```
 
 **Example — download a document:**
+
 ```bash
-curl -i http://localhost:7065/api/documents/download/file.pdf --output file.pdf
+curl -i http://localhost:7071/api/documents/download/file.pdf --output file.pdf
 ```
 
 ## Postman Collection
 
-A Postman collection covering every endpoint above is available at
-[`/docs/CoffeeNChill.postman_collection.json`](./docs/CoffeeNChill.postman_collection.json).
-It uses a `{{baseUrl}}` collection variable (default `http://localhost:7065`)
-so it can be pointed at a different host without editing individual requests.
+A Postman collection covering every endpoint above is available at [`/docs/CoffeeNChill.postman_collection.json`](./docs/CoffeeNChill.postman_collection.json).
+It uses a `{{baseUrl}}` collection variable (default `http://localhost:7071`) so it can be pointed at a different host without editing individual requests.
 
 ## Docker
 
@@ -192,29 +191,43 @@ docker build -t st10491804/coffeenchill-functions:v1.1 .
 ### Run Azurite in its own container
 
 ```bash
-docker run -d --name coffeenchill-azurite --network coffeenchill-network --restart unless-stopped -p 10000:10000 -p 10001:10001 -p 10002:10002 -v c:\azurite-docker-data:/data mcr.microsoft.com/azure-storage/azurite azurite --location /data --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck
+docker run -d --name coffeenchill-azurite --network coffeenchill-network --restart unless-stopped -p 10000:10000 -p 10001:10001 -p 10002:10002 -v c:\azurite-docker-data:/data st10491804/coffeenchill-azurite:v1.0
 ```
 
 ### Run the Functions container standalone
 
 ```bash
-docker run -d --name coffeenchill.functions --network coffeenchill-network -p 7071:80 -e AzureWebJobsStorage="DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://coffeenchill-azurite:10000/devstoreaccount1;QueueEndpoint=http://coffeenchill-azurite:10001/devstoreaccount1;TableEndpoint=http://coffeenchill-azurite:10002/devstoreaccount1;" st10491804/coffeenchill-functions:v1.1
+docker run -d --name coffeenchill-functions --network coffeenchill-network -p 7071:80 -e AzureWebJobsStorage="DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqF...;BlobEndpoint=http://coffeenchill-azurite:10000/devstoreaccount1;QueueEndpoint=http://coffeenchill-azurite:10001/devstoreaccount1;TableEndpoint=http://coffeenchill-azurite:10002/devstoreaccount1" st10491804/coffeenchill-functions:v1.1
 ```
 
-### Docker Hub
+## Docker Hub
 
-- Functions image: https://hub.docker.com/r/st10491804/coffeenchill-functions (tag: v1.1) — includes fix for AuthorizationLevel on document endpoints (was Function, now Anonymous)
-- Azurite image: _TODO — Upstream baseline referenced from official Microsoft container registry image path: [mcr.microsoft.com/azure-storage/azurite](https://docker.com)
+- Functions image: https://hub.docker.com/r/st10491804/coffeenchill-functions — tag `v1.1`
+- Azurite image: https://hub.docker.com/r/st10491804/coffeenchill-azurite — tag `v1.0`
 
 ## Video Demonstration
 
-_TODO — unlisted YouTube link demonstrating:_
-- _Running both containers via `docker run`_
-- _Successful execution of the Postman collection_
-- _A walkthrough of the code architecture and design decisions_
+https://youtu.be/NKi6Atl44rE
+
+## Part 2 - Person 2 Deliverables & Implementation Details
+
+### Queue Trigger & Order Tracking (`ProcessOrderQueue`)
+- **Queue Processor**: Created `ProcessOrderQueue.cs` with `[QueueTrigger("order-processing-queue")]` attribute to process orders asynchronously.
+- **Table Storage Integration**: Created `OrderEntity.cs` mapping orders to the `Orders` Azure Table with `PartitionKey` (`OrderDate`) and `RowKey` (`OrderId`).
+- **Status Lifecycle Simulation**: Simulated order preparation progression (`Received` -> `Preparing` -> `Ready` -> `Collected`).
+- **Poison Message Configuration**: Added queue extension settings to `host.json` (`maxDequeueCount: 5`) to route failed messages to `order-processing-queue-poison`.
+
+### Container Orchestration
+- Configured `docker-compose.yml` linking local Azurite storage services (Blob, Queue, Table) with the `v2.0` Docker Hub Azure Functions container.
+
+## Team Contributions
+
+- **Sipho Chigwida (ST10488110)** — Menu management: Azure Table Storage functions (create, read, update, delete, category filtering)
+- **Anesu Murisi (ST10492047)** — Staff document management: Azure Blob Storage functions (upload, list, download, delete)
+- **Michael Ezeh (ST10467429)** — Docker containerisation, Dockerfile, Docker Hub publishing
+- **Nomathemba Ncube (ST10491804)** — Testing, Postman collection, documentation, README improvements, bug fixes
 
 ## Known Deviations from the Brief
 
-- **Staff document storage uses Azure Blob Storage instead of Azure File
-  Share**, due to Azurite not supporting File Share emulation. See
-  [Design Decisions](#design-decisions) above for details.
+- **Staff document storage uses Azure Blob Storage instead of Azure File Share** because Azurite does not support File Share emulation.
+- The implementation is designed to be fully functional in local development and containerised environments.
