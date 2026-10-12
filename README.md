@@ -243,6 +243,7 @@ docker-compose down
 
 - Functions image: https://hub.docker.com/r/st10491804/coffeenchill-functions — tag `v1.1`
 - Azurite image: https://hub.docker.com/r/st10491804/coffeenchill-azurite — tag `v1.0`
+- Functions image (Part 2): https://hub.docker.com/r/michael3z3/coffeenchill-functions — tag `v2.0`
 
 ## Video Demonstration
 
