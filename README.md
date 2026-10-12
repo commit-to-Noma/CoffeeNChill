@@ -1,16 +1,18 @@
-# CoffeeNChill Canteen Management System — Part 1
+# CoffeeNChill Canteen Management System — Part 1 & Part 2
 
 **Module:** Cloud Development B (CLDV6212/w)  
-**Assessment:** Portfolio of Evidence — Part 1 (Azure Functions, Tables, Files & Docker Hub)
+**Assessment:** Portfolio of Evidence — Part 1 (Azure Functions, Tables, Files & Docker Hub) & Part 2 (Queue Triggers & Docker Compose Orchestration)
 
 ## Overview
 
-CoffeeNChill is a campus canteen management system being modernised into a cloud-enabled microservices platform. Part 1 lays the cloud foundation:
+CoffeeNChill is a campus canteen management system being modernised into a cloud-enabled microservices platform. Part 1 laid the cloud foundation; Part 2 adds asynchronous order processing and multi-container orchestration:
 
 - **Menu management** — Azure Table Storage accessed through HTTP-triggered Azure Functions, replacing paper menus and chalkboards.
 - **Staff document management** — centralised storage for operational documents such as recipe sheets, cleaning manuals, and health & safety policies.
+- **Asynchronous order processing** — orders are submitted via HTTP, placed onto an Azure Storage Queue, and processed by a queue-triggered function that tracks status in an Orders Azure Table.
 - **Local development with Azurite** — the system can be developed and tested locally without an Azure subscription.
 - **Containerisation** — the Functions app is packaged as a Docker image and published to Docker Hub.
+- **Multi-container orchestration** — Azurite and the Functions app are started together with a single `docker-compose up` command, pulling the Functions image directly from Docker Hub.
 
 ## Architecture
 
@@ -52,6 +54,11 @@ CoffeeNChill is a campus canteen management system being modernised into a cloud
 - List uploaded documents
 - Download documents
 - Delete documents
+
+### Order Processing
+
+- Submit an order for asynchronous processing
+- Automatic status tracking (Received → Preparing → Ready → Collected) via queue-triggered function
 
 ## Design Decisions
 
@@ -245,9 +252,10 @@ docker-compose down
 - Azurite image: https://hub.docker.com/r/st10491804/coffeenchill-azurite — tag `v1.0`
 - Functions image (Part 2): https://hub.docker.com/r/michael3z3/coffeenchill-functions — tag `v2.0`
 
-## Video Demonstration
 
-https://youtu.be/NKi6Atl44rE
+## Part 2 Video Demonstration
+
+https://youtu.be/rxsnnCWlFBI
 
 ## Part 2 - Person 2 Deliverables & Implementation Details
 
@@ -257,15 +265,31 @@ https://youtu.be/NKi6Atl44rE
 - **Status Lifecycle Simulation**: Simulated order preparation progression (`Received` -> `Preparing` -> `Ready` -> `Collected`).
 - **Poison Message Configuration**: Added queue extension settings to `host.json` (`maxDequeueCount: 5`) to route failed messages to `order-processing-queue-poison`.
 
-### Container Orchestration
-- Configured `docker-compose.yml` linking local Azurite storage services (Blob, Queue, Table) with the `v2.0` Docker Hub Azure Functions container.
+## Changelog
+
+### Part 2 — Queue Triggers & Docker Compose Orchestration
+- Added asynchronous order processing via Azure Storage Queue (`order-processing-queue`).
+- New endpoint: `POST /api/orders/queue` — accepts and validates order submissions, returns `202 Accepted`.
+- New queue-triggered function `ProcessOrderQueue` — consumes queue messages, writes to the `Orders` Azure Table, and simulates status progression (`Received` → `Preparing` → `Ready` → `Collected`).
+- Added `docker-compose.yml` to orchestrate Azurite and the Functions app as a single stack, pulling the Functions image (`michael3z3/coffeenchill-functions:v2.0`) directly from Docker Hub.
+- Fixed a Docker Compose YAML bug where Azurite's startup flags were malformed, causing the container to crash-loop on launch.
+- Updated the Postman collection with new tests for the order queue endpoint (success and validation-failure cases), using the `{{baseUrl}}` variable for consistency with the rest of the suite.
+- Added Part 2 demo video link below.
 
 ## Team Contributions
 
-- **Sipho Chigwida (ST10488110)** — Menu management: Azure Table Storage functions (create, read, update, delete, category filtering)
-- **Anesu Murisi (ST10492047)** — Staff document management: Azure Blob Storage functions (upload, list, download, delete)
-- **Michael Ezeh (ST10467429)** — Docker containerisation, Dockerfile, Docker Hub publishing
-- **Nomathemba Ncube (ST10491804)** — Testing, Postman collection, documentation, README improvements, bug fixes
+- **Sipho Chigwida (ST10488110)**
+  - Part 1: Menu management — Azure Table Storage functions (create, read, update, delete, category filtering)
+  - Part 2: Order producer — queue submission endpoint and order serialization
+- **Anesu Murisi (ST10492047)**
+  - Part 1: Staff document management — Azure Blob Storage functions (upload, list, download, delete)
+  - Part 2: Queue-triggered function and Orders Azure Table integration (status lifecycle tracking)
+- **Michael Ezeh (ST10467429)**
+  - Part 1: Docker containerisation, Dockerfile, Docker Hub publishing
+  - Part 2: Docker Compose orchestration and Docker Hub v2.0 image publishing
+- **Nomathemba Ncube (ST10491804)**
+  - Part 1: Testing, Postman collection, documentation, README improvements, bug fixes
+  - Part 2: Testing, Postman collection updates, documentation, README improvements, Docker Compose bug fix, demo video
 
 ## Known Deviations from the Brief
 
