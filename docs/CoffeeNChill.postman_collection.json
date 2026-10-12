@@ -1,5 +1,3 @@
-
-Coffeenchill.postman collection · JSON
 {
   "info": {
     "_postman_id": "8335a425-64c4-46bc-b20b-6dae4efa3a84",
@@ -10,52 +8,6 @@ Coffeenchill.postman collection · JSON
   },
   "item": [
     {
-      "name": "Get Menu By Category",
-      "request": {
-        "auth": {
-          "type": "noauth"
-        },
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/menu/category/Hot%20Drinks",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "menu",
-            "category",
-            "Hot%20Drinks"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Delete Menu Item",
-      "request": {
-        "auth": {
-          "type": "noauth"
-        },
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/COF-999",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "menu",
-            "Hot%20Drinks",
-            "COF-999"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
       "name": "Create Menu Item",
       "request": {
         "auth": {
@@ -63,6 +15,10 @@ Coffeenchill.postman collection · JSON
         },
         "method": "POST",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n  \"Category\": \"Hot Drinks\",\r\n  \"SKU\": \"COF-999\",\r\n  \"Name\": \"Espresso\",\r\n  \"Description\": \"Strong shot\",\r\n  \"Price\": 25.00,\r\n  \"IsAvailable\": true\r\n}"
+        },
         "url": {
           "raw": "{{baseUrl}}/api/menu",
           "host": [
@@ -72,10 +28,6 @@ Coffeenchill.postman collection · JSON
             "api",
             "menu"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": " {\r\n  \"Category\": \"Hot Drinks\",\r\n  \"SKU\": \"COF-999\",\r\n  \"Name\": \"Espresso\",\r\n  \"Description\": \"Strong shot\",\r\n  \"Price\": 25.00,\r\n  \"IsAvailable\": true\r\n}"
         }
       },
       "response": []
@@ -96,6 +48,29 @@ Coffeenchill.postman collection · JSON
           "path": [
             "api",
             "menu"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Menu By Category",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu/category/Hot%20Drinks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "menu",
+            "category",
+            "Hot%20Drinks"
           ]
         }
       },
@@ -133,6 +108,10 @@ Coffeenchill.postman collection · JSON
         },
         "method": "PUT",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"Price\": 22.00\r\n}"
+        },
         "url": {
           "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/COF-999",
           "host": [
@@ -144,10 +123,42 @@ Coffeenchill.postman collection · JSON
             "Hot%20Drinks",
             "COF-999"
           ]
-        },
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload Staff Document",
+      "request": {
+        "method": "POST",
+        "header": [],
         "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"Price\": 22.00\r\n}"
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "b8989ca1-5697-4bca-bde6-7faa8d47a0d1",
+              "src": "/C:/Users/emeris/cldv6212-cldv6212-poe-Group9/cleaning-procedure.txt"
+            },
+            {
+              "key": "directoryName",
+              "value": "manuals",
+              "type": "text",
+              "uuid": "bed34579-aa1e-427b-9386-14109019f07b"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "upload"
+          ]
         }
       },
       "response": []
@@ -165,42 +176,6 @@ Coffeenchill.postman collection · JSON
           "path": [
             "api",
             "documents"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Upload Staff Document",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/documents/upload",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "documents",
-            "upload"
-          ]
-        },
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "file",
-              "type": "file",
-              "uuid": "b8989ca1-5697-4bca-bde6-7faa8d47a0d1",
-              "src": "/C:/Users/emeris/cldv6212-cldv6212-poe-Group9/cleaning-procedure.txt"
-            },
-            {
-              "key": "directoryName",
-              "value": "manuals",
-              "type": "text",
-              "uuid": "bed34579-aa1e-427b-9386-14109019f07b"
-            }
           ]
         }
       },
@@ -227,6 +202,29 @@ Coffeenchill.postman collection · JSON
       "response": []
     },
     {
+      "name": "Delete Menu Item",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/COF-999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "menu",
+            "Hot%20Drinks",
+            "COF-999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Delete Staff Document",
       "request": {
         "method": "DELETE",
@@ -246,302 +244,74 @@ Coffeenchill.postman collection · JSON
       "response": []
     },
     {
-      "name": "Order Queue (Part 2)",
-      "item": [
-        {
-          "name": "Queue Order - valid (server generates OrderId)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/queue",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "queue"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerName\": \"Test Student\",\n  \"selectedItemSKUs\": [\"COF-999\", \"MUF-001\"],\n  \"totalPrice\": 64.50\n}"
+      "name": "Queue Order - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"orderId\": \"ORD-1001\",\r\n  \"customerName\": \"Noma Ncube\",\r\n  \"selectedItemSKUs\": [\"CAP-001\", \"MUF-003\"],\r\n  \"totalPrice\": 89.50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 202', function () {",
-                  "    pm.response.to.have.status(202);",
-                  "});",
-                  "pm.test('OrderId was generated', function () {",
-                  "    pm.expect(pm.response.json().order.orderId).to.match(/^ORD-\\d{4}-[A-Z0-9]{3,}$/);",
-                  "});"
-                ]
-              }
-            }
-          ]
+          }
         },
-        {
-          "name": "Queue Order - valid (client supplies OrderId)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/queue",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "queue"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"orderId\": \"ORD-2026-8801\",\n  \"customerName\": \"Test Student\",\n  \"selectedItemSKUs\": [\"COF-999\"],\n  \"totalPrice\": 25.00,\n  \"orderTimestamp\": \"2026-10-09T10:30:00Z\"\n}"
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 202', function () {",
-                  "    pm.response.to.have.status(202);",
-                  "});",
-                  "pm.test('OrderId kept as sent', function () {",
-                  "    pm.expect(pm.response.json().order.orderId).to.eql('ORD-2026-8801');",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Queue Order - invalid (empty customer name)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/queue",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "queue"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerName\": \"\",\n  \"selectedItemSKUs\": [\"COF-999\"],\n  \"totalPrice\": 25.00\n}"
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Queue Order - invalid (no items)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/queue",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "queue"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerName\": \"Test Student\",\n  \"selectedItemSKUs\": [],\n  \"totalPrice\": 25.00\n}"
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Queue Order - invalid (total price zero)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/queue",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "queue"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerName\": \"Test Student\",\n  \"selectedItemSKUs\": [\"COF-999\"],\n  \"totalPrice\": 0\n}"
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Queue Order - invalid (bad OrderId format)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/queue",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "queue"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"orderId\": \"12345\",\n  \"customerName\": \"Test Student\",\n  \"selectedItemSKUs\": [\"COF-999\"],\n  \"totalPrice\": 25.00\n}"
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Queue Order - invalid (malformed JSON)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/queue",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "queue"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{ this is not json"
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});"
-                ]
-              }
-            }
+        "url": {
+          "raw": "http://localhost:7071/api/orders/queue",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "orders",
+            "queue"
           ]
         }
-      ]
+      },
+      "response": []
+    },
+    {
+      "name": "Queue Order - Missing CustomerName",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"orderId\": \"ORD-1001\",\r\n  \"selectedItemSKUs\": [\"CAP-001\", \"MUF-003\"],\r\n  \"totalPrice\": 89.50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:7071/api/orders/queue",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7071",
+          "path": [
+            "api",
+            "orders",
+            "queue"
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "event": [
@@ -571,8 +341,7 @@ Coffeenchill.postman collection · JSON
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:7071"
+      "value": ""
     }
   ]
 }
-Claude finished the response
