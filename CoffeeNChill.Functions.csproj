@@ -1,10 +1,18 @@
-﻿<Project Sdk="Azure.Functions.Sdk/1.0.0">
+<Project Sdk="Azure.Functions.Sdk/1.0.0">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <!-- The API Gateway lives in a sub-folder; keep it out of the Functions build -->
+  <ItemGroup>
+    <Compile Remove="CoffeeNChill.Gateway\**" />
+    <Content Remove="CoffeeNChill.Gateway\**" />
+    <EmbeddedResource Remove="CoffeeNChill.Gateway\**" />
+    <None Remove="CoffeeNChill.Gateway\**" />
+  </ItemGroup>
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
