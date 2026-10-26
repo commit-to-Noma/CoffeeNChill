@@ -1,44 +1,34 @@
-using System.Reflection;
 using Microsoft.OpenApi;
 
-namespace CoffeeNChill.Gateway.Swagger;
-
-public static class SwaggerSetup
+namespace CoffeeNChill.Gateway.Swagger
 {
-    public static IServiceCollection AddGatewaySwagger(this IServiceCollection services)
+    public static class SwaggerSetup
     {
-        services.AddEndpointsApiExplorer();
-        services.AddSwaggerGen(options =>
+        public static IServiceCollection AddGatewaySwagger(this IServiceCollection services)
         {
-            options.SwaggerDoc("v1", new OpenApiInfo
+            services.AddEndpointsApiExplorer();
+            services.AddSwaggerGen(c =>
             {
-                Title = "Coffee N Chill API Gateway",
-                Version = "v1",
-                Description = "Single entry point for the Coffee N Chill back end. Routes menu, staff document and order " +
-                              "requests to the Azure Functions app and Azure Storage (Tables, Blobs, Queues). " +
-                              "Padlock endpoints need a Bearer token with the Admin or Staff role."
+                c.SwaggerDoc("v1", new OpenApiInfo
+                {
+                    Title = "Coffee N Chill API Gateway",
+                    Version = "v1",
+                    Description = "Single entry point for the Coffee N Chill backend. Routes menu, staff document and order requests to Azure Functions and Azure Storage."
+                });
+
+                // JWT Bearer Security Definition for Swagger UI
+                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                {
+                    Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
+                    Name = "Authorization",
+                    In = ParameterLocation.Header,
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT"
+                });
             });
 
-            var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
-            var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
-            if (File.Exists(xmlPath))
-            {
-                options.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
-            }
-
-            options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-            {
-                Name = "Authorization",
-                Type = SecuritySchemeType.Http,
-                Scheme = "bearer",
-                BearerFormat = "JWT",
-                In = ParameterLocation.Header,
-                Description = "Paste the JWT only (Swagger adds the word Bearer for you)."
-            });
-
-
-        });
-
-        return services;
+            return services;
+        }
     }
 }
