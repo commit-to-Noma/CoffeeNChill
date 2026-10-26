@@ -1,5 +1,5 @@
 using System.Reflection;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 namespace CoffeeNChill.Gateway.Swagger;
 
@@ -36,7 +36,7 @@ public static class SwaggerSetup
                 Description = "Paste the JWT only (Swagger adds the word Bearer for you)."
             });
 
-            options.OperationFilter<AuthorizeOperationFilter>();
+
         });
 
         return services;

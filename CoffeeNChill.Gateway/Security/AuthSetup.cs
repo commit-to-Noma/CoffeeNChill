@@ -1,22 +1,41 @@
-using Microsoft.AspNetCore.Authentication;
+using System.Text;
+using Azure.Data.Tables;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
-namespace CoffeeNChill.Gateway.Security;
-
-/// <summary>
-/// ROLE 2: this is the only place authentication is wired up. Replace the body of
-/// AddGatewayAuthentication with AddJwtBearer(...) (keep AddAuthorization) and delete DevBypassAuthHandler.
-/// Controllers already carry [AllowAnonymous] / [Authorize(Roles = "Admin,Staff")] and need no changes.
-/// Program.cs already calls UseAuthentication() then UseAuthorization().
-/// </summary>
-public static class AuthSetup
+namespace CoffeeNChill.Gateway.Security
 {
-    public static IServiceCollection AddGatewayAuthentication(this IServiceCollection services)
+    public static class AuthSetup
     {
-        services
-            .AddAuthentication(DevBypassAuthHandler.SchemeName)
-            .AddScheme<AuthenticationSchemeOptions, DevBypassAuthHandler>(DevBypassAuthHandler.SchemeName, options => { });
+        public static IServiceCollection AddGatewayAuthentication(this IServiceCollection services, IConfiguration configuration)
+        {
+            // 1. Register Azure TableServiceClient for user profile storage
+            services.AddSingleton(x => new TableServiceClient(
+                configuration.GetConnectionString("AzureWebJobsStorage") ?? "UseDevelopmentStorage=true"
+            ));
 
-        services.AddAuthorization();
-        return services;
+            // 2. Configure Real JWT Bearer Authentication (Role 2)
+            var jwtKey = configuration["Jwt:Key"] ?? "SuperSecretKeyForCoffeeNChillGateway2026!";
+            var jwtIssuer = configuration["Jwt:Issuer"] ?? "CoffeeNChillGateway";
+            var jwtAudience = configuration["Jwt:Audience"] ?? "CoffeeNChillUsers";
+
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
+                        ValidIssuer = jwtIssuer,
+                        ValidAudience = jwtAudience,
+                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+                    };
+                });
+
+            services.AddAuthorization();
+            return services;
+        }
     }
 }

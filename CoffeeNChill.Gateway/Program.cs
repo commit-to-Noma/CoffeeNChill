@@ -1,6 +1,6 @@
 using CoffeeNChill.Gateway.Clients;
-using CoffeeNChill.Gateway.Middleware;
 using CoffeeNChill.Gateway.Configuration;
+using CoffeeNChill.Gateway.Middleware;
 using CoffeeNChill.Gateway.Security;
 using CoffeeNChill.Gateway.Services;
 using CoffeeNChill.Gateway.Swagger;
@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-// Downstream Azure Functions app
+// Downstream Azure Functions app options & client
 builder.Services.Configure<FunctionsApiOptions>(builder.Configuration.GetSection(FunctionsApiOptions.SectionName));
 builder.Services.AddHttpClient<IFunctionsApiClient, FunctionsApiClient>((sp, client) =>
 {
@@ -22,12 +22,16 @@ builder.Services.AddHttpClient<IFunctionsApiClient, FunctionsApiClient>((sp, cli
 // Direct Table Storage access (PUT /api/orders/status)
 builder.Services.AddSingleton<IOrderStatusService, OrderStatusService>();
 
-builder.Services.AddGatewayAuthentication();   // Role 2 replaces this with JWT
+// ROLE 2: Wired up with real JWT Authentication and Azure Table Storage configuration
+builder.Services.AddGatewayAuthentication(builder.Configuration);
+
+// Role 1: Swagger UI Setup
 builder.Services.AddGatewaySwagger();
 
 var app = builder.Build();
 
-app.UseMiddleware<ExceptionHandlingMiddleware>();   // must be first so it catches everything below
+// Global Exception-Handling Middleware (must be first so it catches everything below)
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.UseSwagger();
 app.UseSwaggerUI(options =>
@@ -40,7 +44,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
 app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 app.MapGet("/health", () => Results.Ok(new { status = "Healthy" })).ExcludeFromDescription();
 
