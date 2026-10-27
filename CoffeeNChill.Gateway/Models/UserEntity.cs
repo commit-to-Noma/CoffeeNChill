@@ -1,18 +1,26 @@
-﻿using Azure;
+﻿
+using Azure;
 using Azure.Data.Tables;
 
+namespace CoffeeNChill.Gateway.Models;
+
+/// <summary>
+/// Represents a user stored in Azure Table Storage.
+/// PartitionKey is the user's role and RowKey is their normalized email.
+/// </summary>
 public class UserEntity : ITableEntity
 {
-    // PartitionKey = Role ("Admin", "Staff", or "Customer")[cite: 1]
-    public string PartitionKey { get; set; } = default!;
+    public string PartitionKey { get; set; } = string.Empty;
 
-    // RowKey = User Email / Username[cite: 1]
-    public string RowKey { get; set; } = default!;
+    public string RowKey { get; set; } = string.Empty;
 
-    public string PasswordHash { get; set; } = default!; // Hashed via BCrypt[cite: 1]
-    public string FullName { get; set; } = default!;     // String[cite: 1]
-    public DateTime CreatedDate { get; set; } = DateTime.UtcNow; // DateTime[cite: 1]
+    public string PasswordHash { get; set; } = string.Empty;
+
+    public string FullName { get; set; } = string.Empty;
+
+    public DateTimeOffset CreatedDate { get; set; } = DateTimeOffset.UtcNow;
 
     public ETag ETag { get; set; } = ETag.All;
+
     public DateTimeOffset? Timestamp { get; set; }
 }
