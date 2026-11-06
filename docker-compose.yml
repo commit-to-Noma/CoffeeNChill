@@ -1,6 +1,7 @@
 version: '3.8'
 
 services:
+
   azurite:
     image: mcr.microsoft.com/azure-storage/azurite
     container_name: coffeenchill-azurite
@@ -12,28 +13,44 @@ services:
       - "0.0.0.0"
       - --tableHost
       - "0.0.0.0"
-      - --location
-      - /data
-      - --skipApiVersionCheck
     ports:
-      - "10000:10000"   # Blob service
-      - "10001:10001"   # Queue service
-      - "10002:10002"   # Table service
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
     volumes:
       - azurite-data:/data
     networks:
       - coffeenchill-network
 
-  coffeenchill-functions:
-    image: michael3z3/coffeenchill-functions:v2.0
-    container_name: coffeenchill-functions-app
-    ports:
-      - "7071:80"       # Host port 7071 → container port 80
-    environment:
-      AzureWebJobsStorage: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;QueueEndpoint=http://azurite:10001/devstoreaccount1;TableEndpoint=http://azurite:10002/devstoreaccount1;"
-      FUNCTIONS_WORKER_RUNTIME: "dotnet-isolated"
+  functions:
+    image: michael3z3/coffeenchill-functions:v3.0
+    container_name: coffeenchill-functions
+
     depends_on:
       - azurite
+
+    environment:
+      AzureWebJobsStorage: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;QueueEndpoint=http://azurite:10001/devstoreaccount1;TableEndpoint=http://azurite:10002/devstoreaccount1;"
+
+    ports:
+      - "7071:80"
+
+    networks:
+      - coffeenchill-network
+
+  gateway:
+    image: michael3z3/coffeenchill-gateway:v1.0
+    container_name: coffeenchill-gateway
+
+    depends_on:
+      - functions
+
+    environment:
+      FunctionsApi__BaseUrl: "http://functions/api"
+
+    ports:
+      - "8080:8080"
+
     networks:
       - coffeenchill-network
 
