@@ -1,0 +1,6 @@
+﻿Michael's Lore:
+
+This is a text file that i am making to help  guide whoever is running the application on how to access the application.
+I have made the Virtual Machine and uploaded the app onto the VM, which can be visited using this link : http://74.148.48.99:8080/swagger/index.html
+
+Initially the project ran on localhost so it wont do that anymore, just use the link above to access the application and test it. All the Best.
