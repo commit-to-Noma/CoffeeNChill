@@ -295,3 +295,14 @@ https://youtu.be/rxsnnCWlFBI
 
 - **Staff document storage uses Azure Blob Storage instead of Azure File Share** because Azurite does not support File Share emulation.
 - The implementation is designed to be fully functional in local development and containerised environments.
+
+## Part 3
+Michael's Notes: For the part 3 of the project, I incoporated the well designed gateway built by Sipho and Anesu into a live deployment hosted on azure. 
+
+The CoffeeNChill application was containerized using Docker and deployed to a Linux Virtual Machine hosted on Microsoft Azure. 
+Separate Docker images were created for the Gateway and Functions applications and published to DockerHub. An Ubuntu 24.04 LTS VM was provisioned and configured 
+with Docker and Docker Compose. A docker-compose.yml file was created on the VM to orchestrate the Gateway, Functions, and Azurite containers. 
+After configuring the Azure Network Security Group to allow inbound traffic on port 8080, the application was successfully deployed and made publicly 
+accessible through the Swagger interface hosted on the virtual machine.
+
+Let it be known that this would be my first time using these technologies so I hereby state the reference of AI, Copilot to be specific that i used in navigating my way through the deployment of the application. I also used the Microsoft Azure documentation to help me understand how to deploy a dockerized application on a Linux VM hosted on Azure.
