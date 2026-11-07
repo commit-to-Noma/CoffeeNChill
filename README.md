@@ -306,3 +306,6 @@ After configuring the Azure Network Security Group to allow inbound traffic on p
 accessible through the Swagger interface hosted on the virtual machine.
 
 Let it be known that this would be my first time using these technologies so I hereby state the reference of AI, Copilot to be specific that i used in navigating my way through the deployment of the application. I also used the Microsoft Azure documentation to help me understand how to deploy a dockerized application on a Linux VM hosted on Azure.
+
+The BaseUrl for the project running live right now  is http://74.148.48.99:8080/swagger. Let it be also known that if this link does not work then, there 
+is a possibility that it azure imght have terminated the VM due to inactivity or budget constraints.
