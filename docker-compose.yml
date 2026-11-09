@@ -40,17 +40,17 @@ services:
 
   gateway:
     image: michael3z3/coffeenchill-gateway:v1.0
+    build:
+      context: ./CoffeeNChill.Gateway
+      dockerfile: Dockerfile
     container_name: coffeenchill-gateway
-
     depends_on:
       - functions
-
     environment:
       FunctionsApi__BaseUrl: "http://functions/api"
-
+      ConnectionStrings__AzureWebJobsStorage: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;QueueEndpoint=http://azurite:10001/devstoreaccount1;TableEndpoint=http://azurite:10002/devstoreaccount1;"
     ports:
       - "8080:8080"
-
     networks:
       - coffeenchill-network
 

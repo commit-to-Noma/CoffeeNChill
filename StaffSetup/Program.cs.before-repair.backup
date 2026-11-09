@@ -1,0 +1,43 @@
+using Azure;
+using Azure.Data.Tables;
+
+var connectionString = "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;TableEndpoint=http://127.0.0.1:10002/devstoreaccount1;";
+
+var client = new TableClient(connectionString, "Users");
+
+var email = "teststaff@example.com";
+var filter = TableClient.CreateQueryFilter($"RowKey eq {email}");
+
+Console.WriteLine("Testing Gateway-style UserEntity query...");
+
+var found = false;
+
+await foreach (var user in client.QueryAsync<UserEntity>(
+    filter: filter,
+    maxPerPage: 1))
+{
+    found = true;
+
+    Console.WriteLine($"Account found: YES");
+    Console.WriteLine($"Role: {user.PartitionKey}");
+    Console.WriteLine($"Email: {user.RowKey}");
+    Console.WriteLine($"Full name: {user.FullName}");
+    Console.WriteLine($"Password hash exists: {!string.IsNullOrWhiteSpace(user.PasswordHash)}");
+    Console.WriteLine($"Password matches: {BCrypt.Net.BCrypt.Verify("StaffPass123!", user.PasswordHash)}");
+}
+
+if (!found)
+{
+    Console.WriteLine("Account found: NO");
+}
+
+public class UserEntity : ITableEntity
+{
+    public string PartitionKey { get; set; } = string.Empty;
+    public string RowKey { get; set; } = string.Empty;
+    public string PasswordHash { get; set; } = string.Empty;
+    public string FullName { get; set; } = string.Empty;
+    public DateTimeOffset CreatedDate { get; set; } = DateTimeOffset.UtcNow;
+    public ETag ETag { get; set; } = ETag.All;
+    public DateTimeOffset? Timestamp { get; set; }
+}

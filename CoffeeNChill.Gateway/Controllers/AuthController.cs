@@ -1,4 +1,4 @@
-﻿
+
 using System.ComponentModel.DataAnnotations;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -209,3 +209,4 @@ public class LoginDto
     [Required]
     public string Password { get; set; } = string.Empty;
 }
+
