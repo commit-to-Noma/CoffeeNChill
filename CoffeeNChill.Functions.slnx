@@ -3,4 +3,5 @@
     <File Path="docker-compose.yml" />
   </Folder>
   <Project Path="CoffeeNChill.Functions.csproj" />
+  <Project Path="CoffeeNChill.Tests/CoffeeNChill.Tests.csproj" />
 </Solution>

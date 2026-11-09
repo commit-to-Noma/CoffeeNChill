@@ -1,0 +1,119 @@
+name: CoffeeNChill CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FUNCTIONS_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/coffeenchill-functions
+  GATEWAY_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/coffeenchill-gateway
+
+jobs:
+  build-test-publish:
+    name: Build, test and publish Docker images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore projects
+        run: |
+          dotnet restore CoffeeNChill.Functions.csproj
+          dotnet restore CoffeeNChill.Gateway/CoffeeNChill.Gateway.csproj
+          dotnet restore CoffeeNChill.Tests/CoffeeNChill.Tests.csproj
+
+      - name: Build Functions
+        run: dotnet build CoffeeNChill.Functions.csproj --configuration Release --no-restore
+
+      - name: Build Gateway
+        run: dotnet build CoffeeNChill.Gateway/CoffeeNChill.Gateway.csproj --configuration Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test CoffeeNChill.Tests/CoffeeNChill.Tests.csproj --configuration Release --no-restore
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Functions image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ${{ env.FUNCTIONS_IMAGE }}:functions-${{ github.sha }}
+            ${{ env.FUNCTIONS_IMAGE }}:latest
+
+      - name: Build and push Gateway image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./CoffeeNChill.Gateway
+          file: ./CoffeeNChill.Gateway/Dockerfile
+          push: true
+          tags: |
+            ${{ env.GATEWAY_IMAGE }}:gateway-${{ github.sha }}
+            ${{ env.GATEWAY_IMAGE }}:latest
+
+  deploy-vm:
+    name: Deploy to remote Docker host
+    runs-on: ubuntu-latest
+    needs: build-test-publish
+    if: github.ref == 'refs/heads/main'
+    environment: production
+
+    steps:
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+          DEPLOY_SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_SSH_PRIVATE_KEY"
+          test -n "$DEPLOY_SSH_KNOWN_HOSTS"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+
+      - name: Pull and restart application
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_DIRECTORY: ${{ secrets.DEPLOY_DIRECTORY }}
+          IMAGE_SHA: ${{ github.sha }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_HOST"
+          test -n "$DEPLOY_USER"
+          test -n "$DEPLOY_DIRECTORY"
+          ssh -i ~/.ssh/deploy_key \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "DEPLOY_DIRECTORY='$DEPLOY_DIRECTORY' FUNCTIONS_IMAGE='$DOCKERHUB_USERNAME/coffeenchill-functions:functions-$IMAGE_SHA' GATEWAY_IMAGE='$DOCKERHUB_USERNAME/coffeenchill-gateway:gateway-$IMAGE_SHA' bash -se" <<'REMOTE'
+          set -euo pipefail
+          cd "$DEPLOY_DIRECTORY"
+          export FUNCTIONS_IMAGE GATEWAY_IMAGE
+          docker compose pull
+          docker compose up -d
+          docker compose ps
+          REMOTE

@@ -23,7 +23,7 @@ services:
       - coffeenchill-network
 
   functions:
-    image: michael3z3/coffeenchill-functions:v3.0 #I am suing version 3.0 since this is the latest version of the functions image that I have built and pushed to docker hub (Michael)
+    image: ${FUNCTIONS_IMAGE:-michael3z3/coffeenchill-functions:v3.0}
     container_name: coffeenchill-functions
 
     depends_on:
@@ -39,7 +39,7 @@ services:
       - coffeenchill-network
 
   gateway:
-    image: michael3z3/coffeenchill-gateway:v1.0
+    image: ${GATEWAY_IMAGE:-michael3z3/coffeenchill-gateway:v1.0}
     build:
       context: ./CoffeeNChill.Gateway
       dockerfile: Dockerfile

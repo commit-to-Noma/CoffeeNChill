@@ -12,6 +12,13 @@
     <Content Remove="CoffeeNChill.Gateway\**" />
     <EmbeddedResource Remove="CoffeeNChill.Gateway\**" />
     <None Remove="CoffeeNChill.Gateway\**" />
+    <Compile Remove="StaffSetup\**" />
+    <Content Remove="StaffSetup\**" />
+    <EmbeddedResource Remove="StaffSetup\**" />
+    <None Remove="StaffSetup\**" />
+    <Compile Remove="CreateStaff.cs" />
+    <Compile Remove="StaffSetup/**/*.cs" />
+    <Compile Remove="CoffeeNChill.Tests/**/*.cs" />
   </ItemGroup>
 
   <ItemGroup>
