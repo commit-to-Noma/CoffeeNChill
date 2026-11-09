@@ -5,6 +5,25 @@
 **Repository:** `cldv6212-cldv6212-poe-Group9`
 **Last updated:** 9 November 2026
 
+## Table of contents
+
+- [1. Project overview](#1-project-overview)
+- [2. Architecture](#2-architecture)
+- [3. Technology stack](#3-technology-stack)
+- [4. Repository structure](#4-repository-structure)
+- [5. Gateway API reference](#5-gateway-api-reference)
+- [6. Local development with Docker Compose](#6-local-development-with-docker-compose)
+- [7. Docker images](#7-docker-images)
+- [8. Azure VM deployment](#8-azure-vm-deployment)
+- [9. Postman collection and testing](#9-postman-collection-and-testing)
+- [10. Code walkthrough](#10-code-walkthrough)
+- [11. Queue processing details](#11-queue-processing-details)
+- [12. Design decisions and known deviations](#12-design-decisions-and-known-deviations)
+- [13. Demonstration videos](#13-demonstration-videos)
+- [14. Team contributions](#14-team-contributions)
+- [15. References](#15-references)
+- [16. Changelog](#16-changelog)
+
 ## 1. Project overview
 
 CoffeeNChill is a cloud-enabled canteen management system developed in three
@@ -122,9 +141,6 @@ cldv6212-cldv6212-poe-Group9/
 ├── local.settings.json
 └── README.md
 ```
-
-Do not commit generated `bin/` or `obj/` folders, local secrets or
-machine-specific files.
 
 ## 5. Gateway API reference
 
@@ -289,13 +305,6 @@ The current Compose file uses the published images
 `michael3z3/coffeenchill-functions:v3.0` and
 `michael3z3/coffeenchill-gateway:v1.0` [D4].
 
-### Configuration and secrets
-
-Storage connection strings and JWT signing keys are configuration values.
-Supply deployment-specific values through environment variables or an
-untracked local environment file. Do not commit real credentials, signing keys,
-access tokens or production secrets.
-
 ## 7. Docker images
 
 The repository contains separate Dockerfiles for the Functions application and
@@ -339,9 +348,6 @@ Test coverage should include:
 - Valid order submission and Staff/Admin status updates through all four states.
 - Staff document upload, list, download and delete operations.
 - Invalid menu values, invalid order status and invalid order payloads.
-
-Do not commit populated JWT tokens. Keep token fields blank in exported Postman
-environments and set them during a test session.
 
 ## 10. Code walkthrough
 
