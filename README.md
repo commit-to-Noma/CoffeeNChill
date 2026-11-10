@@ -2,8 +2,6 @@
 
 **Module:** Cloud Development B (CLDV6212/w)
 **Assessment:** Portfolio of Evidence — Parts 1, 2 and 3
-**Repository:** `cldv6212-cldv6212-poe-Group9`
-**Last updated:** 9 November 2026
 
 ## Table of contents
 
@@ -34,39 +32,39 @@ Azure Storage-compatible services for persistence.
 ### Part 1 — Azure Functions and storage
 
 - Menu items can be created, retrieved, filtered, updated and deleted in Azure
-  Table Storage [MS2].
+  Table Storage [1].
 - Staff documents can be uploaded, listed, downloaded and deleted in Blob
-  Storage [MS3].
+  Storage [2].
 - Azurite provides local Blob, Queue and Table Storage-compatible services
-  [MS5].
+  [3].
 - The Functions application is containerised and published as a Docker image
-  [D3].
+  [4].
 
 ### Part 2 — Queue processing and Docker Compose
 
 - `POST /api/orders/queue` places an order message on the
-  `order-processing-queue` Azure Storage Queue [MS4].
+  `order-processing-queue` Azure Storage Queue [5].
 - `ProcessOrderQueue` consumes messages and records orders in the `Orders`
   table.
 - The order lifecycle is `Received`, `Preparing`, `Ready`, then `Collected`.
 - Docker Compose runs the Gateway, Functions application and Azurite together
-  [D1].
+  [6].
 - The Postman collection includes order submission and validation requests
-  [P1][P3].
+  [7][8].
 
 ### Part 3 — API Gateway, authentication and Azure VM deployment
 
 - The ASP.NET Core Gateway provides the public REST API on port `8080`.
-- Registration and login issue signed JSON Web Tokens (JWTs) [MS8].
+- Registration and login issue signed JSON Web Tokens (JWTs) [9].
 - Staff and Admin roles protect menu mutations, document operations and order
   status updates.
 - The containerised stack can be deployed to an Azure Linux virtual machine
-  [MS9].
+  [10].
 - The documented VM deployment uses Ubuntu 24.04 LTS and an Azure Network
   Security Group rule allowing inbound traffic on port `8080`.
 
 The VM deployment uses an Azurite container for Blob, Queue and Table services.
-Azurite is a local-development emulator [MS5]; this deployment must not be
+Azurite is a local-development emulator [3]; this deployment must not be
 described as using a managed Azure Storage account unless the storage
 configuration is changed to one.
 
@@ -104,15 +102,15 @@ container is available at `http://localhost:7071`.
 
 - C# and .NET 10
 - ASP.NET Core Web API
-- Azure Functions isolated worker [MS1]
+- Azure Functions isolated worker [11]
 - Azure Data Tables-compatible storage
 - Azure Blob Storage-compatible storage
 - Azure Queue Storage-compatible storage
 - JWT bearer authentication and role-based authorization
-- Docker and Docker Compose [D1][D2]
-- Azurite [MS5]
+- Docker and Docker Compose [6][12]
+- Azurite [3]
 - Microsoft Azure Linux Virtual Machines
-- Postman collections, environments and collection runs [P1][P2][P3]
+- Postman collections, environments and collection runs [7][13][8]
 
 ## 4. Repository structure
 
@@ -263,7 +261,7 @@ func start
 ```
 
 Azurite exposes Blob on port `10000`, Queue on port `10001` and Table on port
-`10002` [MS5]. The Functions host runs on `http://localhost:7071`.
+`10002` [3]. The Functions host runs on `http://localhost:7071`.
 
 The Functions app reads `AzureWebJobsStorage` and
 `FUNCTIONS_WORKER_RUNTIME` from `local.settings.json`. Keep local settings and
@@ -272,12 +270,12 @@ JWT keys out of source control.
 ### Run the complete stack with Docker Compose
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 docker compose ps
 ```
 
 Docker Compose defines and runs the multi-container application from the
-Compose file [D1].
+Compose file [6].
 
 This starts:
 
@@ -291,7 +289,8 @@ Stop the stack with:
 docker compose down
 ```
 
-The Compose configuration uses a persistent Azurite data volume. Do not use
+The Compose configuration declares a named volume (`azurite-data`) mounted at
+`/data`. Do not use
 `docker compose down -v` unless you intentionally want to delete local storage
 data. Inspect service logs with:
 
@@ -303,7 +302,7 @@ docker compose logs -f azurite
 
 The current Compose file uses the published images
 `michael3z3/coffeenchill-functions:v3.0` and
-`michael3z3/coffeenchill-gateway:v1.0` [D4].
+`michael3z3/coffeenchill-gateway:v1.0` [14].
 
 ## 7. Docker images
 
@@ -316,7 +315,11 @@ the Gateway:
   container port `8080`
 
 The Compose file maps these containers to the local ports described above
-using Dockerfile-defined container images [D2][D3].
+using Dockerfile-defined container images [12][4].
+
+- Functions (Parts 2–3): https://hub.docker.com/r/michael3z3/coffeenchill-functions — tag `v3.0`
+- Gateway (Part 3): https://hub.docker.com/r/michael3z3/coffeenchill-gateway — tag `v1.0`
+- Part 1 images: https://hub.docker.com/r/st10491804/coffeenchill-functions (`v1.1`) and https://hub.docker.com/r/st10491804/coffeenchill-azurite (`v1.0`)
 
 ## 8. Azure VM deployment
 
@@ -337,8 +340,11 @@ should not be opened to the public internet.
 The Postman collection is available at
 [`docs/CoffeeNChill.postman_collection.json`](./docs/CoffeeNChill.postman_collection.json).
 It uses the `{{baseUrl}}` variable so requests can target either the local
-Gateway or the VM deployment [P2]. Postman Collection Runner can execute the
-requests and record test results [P3].
+Gateway or the VM deployment [13]. Postman Collection Runner can execute the
+requests and record test results [8].
+Environments for local and VM testing are in
+`docs/CoffeeNChill.local.postman_environment.json` and
+`docs/CoffeeNChill.azure-vm.postman_environment.json`.
 
 Test coverage should include:
 
@@ -420,6 +426,7 @@ Storage account.
 
 ## 13. Demonstration videos
 
+- **Part 1 — Azure Functions and storage:** https://youtu.be/NKi6Atl44rE
 - **Part 2 — Queue Triggers and Docker Compose:** https://youtu.be/rxsnnCWlFBI
 - **Part 3 — Gateway, authentication and Azure VM deployment:** Add the
   demonstration URL after uploading the revised video.
@@ -436,32 +443,33 @@ Storage account.
 
 ## 15. References
 
-The following official documentation was used to understand and configure the
-technologies used by this project. In-text citations use the labels below.
-All links were checked on 9 November 2026.
+[1] Microsoft, "Azure Table Storage bindings for Azure Functions," Microsoft Learn. Accessed: Nov. 10, 2026. [Online]. Available: https://learn.microsoft.com/azure/azure-functions/functions-bindings-storage-table
 
-### Microsoft Learn
+[2] Microsoft, "Azure Blob Storage bindings for Azure Functions," Microsoft Learn. Accessed: Nov. 10, 2026. [Online]. Available: https://learn.microsoft.com/azure/azure-functions/functions-bindings-storage-blob
 
-- **[MS1]** [Azure Functions isolated worker process for .NET](https://learn.microsoft.com/azure/azure-functions/dotnet-isolated-process-guide)
-- **[MS2]** [Azure Table Storage bindings for Azure Functions](https://learn.microsoft.com/azure/azure-functions/functions-bindings-storage-table)
-- **[MS3]** [Azure Blob Storage bindings for Azure Functions](https://learn.microsoft.com/azure/azure-functions/functions-bindings-storage-blob)
-- **[MS4]** [Azure Queue Storage bindings for Azure Functions](https://learn.microsoft.com/azure/azure-functions/functions-bindings-storage-queue)
-- **[MS5]** [Use Azurite for local Azure Storage development](https://learn.microsoft.com/azure/storage/common/storage-use-azurite)
-- **[MS8]** [Configure JWT bearer authentication in ASP.NET Core](https://learn.microsoft.com/aspnet/core/security/authentication/configure-jwt-bearer-authentication)
-- **[MS9]** [Azure Linux virtual machines documentation](https://learn.microsoft.com/azure/virtual-machines/linux/)
+[3] Microsoft, "Use Azurite for local Azure Storage development," Microsoft Learn. Accessed: Nov. 10, 2026. [Online]. Available: https://learn.microsoft.com/azure/storage/common/storage-use-azurite
 
-### Docker
+[4] Docker Inc., "Dockerfile reference," Docker Docs. Accessed: Nov. 10, 2026. [Online]. Available: https://docs.docker.com/reference/dockerfile/
 
-- **[D1]** [Docker Compose documentation](https://docs.docker.com/compose/)
-- **[D2]** [Docker Compose quickstart](https://docs.docker.com/compose/gettingstarted/)
-- **[D3]** [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
-- **[D4]** [Docker Hub documentation](https://docs.docker.com/docker-hub/)
+[5] Microsoft, "Azure Queue Storage bindings for Azure Functions," Microsoft Learn. Accessed: Nov. 10, 2026. [Online]. Available: https://learn.microsoft.com/azure/azure-functions/functions-bindings-storage-queue
 
-### Postman
+[6] Docker Inc., "Docker Compose documentation," Docker Docs. Accessed: Nov. 10, 2026. [Online]. Available: https://docs.docker.com/compose/
 
-- **[P1]** [Postman Collections](https://learning.postman.com/docs/collections/using-collections/)
-- **[P2]** [Postman environments and variables](https://learning.postman.com/docs/sending-requests/variables/environment-variables/)
-- **[P3]** [Run tests with the Collection Runner](https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs/)
+[7] Postman Inc., "Postman Collections," Postman Learning Center. Accessed: Nov. 10, 2026. [Online]. Available: https://learning.postman.com/docs/collections/using-collections/
+
+[8] Postman Inc., "Run tests with the Collection Runner," Postman Learning Center. Accessed: Nov. 10, 2026. [Online]. Available: https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs/
+
+[9] Microsoft, "Configure JWT bearer authentication in ASP.NET Core," Microsoft Learn. Accessed: Nov. 10, 2026. [Online]. Available: https://learn.microsoft.com/aspnet/core/security/authentication/configure-jwt-bearer-authentication
+
+[10] Microsoft, "Azure Linux virtual machines documentation," Microsoft Learn. Accessed: Nov. 10, 2026. [Online]. Available: https://learn.microsoft.com/azure/virtual-machines/linux/
+
+[11] Microsoft, "Azure Functions isolated worker process for .NET," Microsoft Learn. Accessed: Nov. 10, 2026. [Online]. Available: https://learn.microsoft.com/azure/azure-functions/dotnet-isolated-process-guide
+
+[12] Docker Inc., "Docker Compose quickstart," Docker Docs. Accessed: Nov. 10, 2026. [Online]. Available: https://docs.docker.com/compose/gettingstarted/
+
+[13] Postman Inc., "Postman environments and variables," Postman Learning Center. Accessed: Nov. 10, 2026. [Online]. Available: https://learning.postman.com/docs/sending-requests/variables/environment-variables/
+
+[14] Docker Inc., "Docker Hub documentation," Docker Docs. Accessed: Nov. 10, 2026. [Online]. Available: https://docs.docker.com/docker-hub/
 
 ## 16. Changelog
 
@@ -472,7 +480,7 @@ All links were checked on 9 November 2026.
 - Added Staff/Admin role restrictions for protected operations.
 - Deployed the Gateway, Functions and Azurite containers to an Azure Linux VM
   using Docker Compose.
-
+Login Staff
 ### Part 2 — Queue processing and Docker Compose
 
 - Added asynchronous order processing through `order-processing-queue`.
