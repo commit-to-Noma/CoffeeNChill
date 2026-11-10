@@ -131,6 +131,8 @@ cldv6212-cldv6212-poe-Group9/
 ├── DTOs/
 ├── docs/
 │   ├── CoffeeNChill.postman_collection.json
+│   ├── CoffeeNChill.local.postman_environment.json
+│   ├── CoffeeNChill.azure-vm.postman_environment.json
 │   ├── AppLaunch.txt
 │   └── Test-Gateway.ps1
 ├── docker-compose.yml
@@ -143,9 +145,17 @@ cldv6212-cldv6212-poe-Group9/
 ## 5. Gateway API reference
 
 These are the public Gateway routes. They are different from the internal
-Functions routes used between containers. When the stack is running, Swagger
-UI is available at
-[`http://localhost:8080/swagger/index.html`](http://localhost:8080/swagger/index.html).
+Functions routes used between containers.
+
+Swagger UI:
+
+- Local: [`http://localhost:8080/swagger`](http://localhost:8080/swagger)
+- Live (Azure VM): [`http://74.148.48.99:8080/swagger`](http://74.148.48.99:8080/swagger)
+
+XML documentation is generated for the Gateway project
+(`GenerateDocumentationFile`) and loaded into Swagger via
+`IncludeXmlComments`, so controller summaries and response codes appear in the
+Swagger UI.
 
 ### Authentication
 
@@ -480,7 +490,7 @@ Storage account.
 - Added Staff/Admin role restrictions for protected operations.
 - Deployed the Gateway, Functions and Azurite containers to an Azure Linux VM
   using Docker Compose.
-Login Staff
+
 ### Part 2 — Queue processing and Docker Compose
 
 - Added asynchronous order processing through `order-processing-queue`.

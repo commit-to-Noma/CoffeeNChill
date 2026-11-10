@@ -17,6 +17,16 @@ namespace CoffeeNChill.Gateway.Swagger
                 });
 
                 // JWT Bearer Security Definition for Swagger UI
+                var xmlPath = System.IO.Path.Combine(
+                    AppContext.BaseDirectory,
+                    "CoffeeNChill.Gateway.xml"
+                );
+
+                if (System.IO.File.Exists(xmlPath))
+                {
+                    c.IncludeXmlComments(xmlPath);
+                }
+
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
                     Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
