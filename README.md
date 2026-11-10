@@ -54,14 +54,14 @@ Azure Storage-compatible services for persistence.
 
 ### Part 3 — API Gateway, authentication and Azure VM deployment
 
-- The ASP.NET Core Gateway provides the public REST API on port `8080`.
+- The ASP.NET Core Gateway provides the public REST API on port `8080` [9].
 - Registration and login issue signed JSON Web Tokens (JWTs) [9].
 - Staff and Admin roles protect menu mutations, document operations and order
-  status updates.
+  status updates [9].
 - The containerised stack can be deployed to an Azure Linux virtual machine
   [10].
 - The documented VM deployment uses Ubuntu 24.04 LTS and an Azure Network
-  Security Group rule allowing inbound traffic on port `8080`.
+  Security Group rule allowing inbound traffic on port `8080` [10].
 
 The VM deployment uses an Azurite container for Blob, Queue and Table services.
 Azurite is a local-development emulator [3]; this deployment must not be
@@ -103,13 +103,13 @@ container is available at `http://localhost:7071`.
 - C# and .NET 10
 - ASP.NET Core Web API
 - Azure Functions isolated worker [11]
-- Azure Data Tables-compatible storage
-- Azure Blob Storage-compatible storage
-- Azure Queue Storage-compatible storage
-- JWT bearer authentication and role-based authorization
+- Azure Data Tables-compatible storage [1]
+- Azure Blob Storage-compatible storage [2]
+- Azure Queue Storage-compatible storage [5]
+- JWT bearer authentication and role-based authorization [9]
 - Docker and Docker Compose [6][12]
 - Azurite [3]
-- Microsoft Azure Linux Virtual Machines
+- Microsoft Azure Linux Virtual Machines [10]
 - Postman collections, environments and collection runs [7][13][8]
 
 ## 4. Repository structure
@@ -154,8 +154,8 @@ Swagger UI:
 
 XML documentation is generated for the Gateway project
 (`GenerateDocumentationFile`) and loaded into Swagger via
-`IncludeXmlComments`, so controller summaries and response codes appear in the
-Swagger UI.
+`IncludeXmlComments` [9], so controller summaries and response codes appear in
+the Swagger UI.
 
 ### Authentication
 
@@ -310,9 +310,10 @@ docker compose logs -f functions
 docker compose logs -f azurite
 ```
 
-The current Compose file uses the published images
+The Compose file defaults to the published images
 `michael3z3/coffeenchill-functions:v3.0` and
-`michael3z3/coffeenchill-gateway:v1.0` [14].
+`michael3z3/coffeenchill-gateway:v1.0` [14]. CI/CD overrides these with the
+versioned images published on each commit (see section 8).
 
 ## 7. Docker images
 
@@ -326,6 +327,13 @@ the Gateway:
 
 The Compose file maps these containers to the local ports described above
 using Dockerfile-defined container images [12][4].
+
+CI/CD publishes versioned images on every `main` commit:
+
+- Functions: `st10491804/coffeenchill-functions:functions-<sha>` and `:latest`
+- Gateway: `st10491804/coffeenchill-gateway:gateway-<sha>` and `:latest`
+
+Earlier images remain available:
 
 - Functions (Parts 2–3): https://hub.docker.com/r/michael3z3/coffeenchill-functions — tag `v3.0`
 - Gateway (Part 3): https://hub.docker.com/r/michael3z3/coffeenchill-gateway — tag `v1.0`
@@ -344,6 +352,20 @@ The deployment endpoint documented for this assessment is:
 The endpoint may be unavailable if the VM has been stopped or deallocated.
 For local testing, use the local Swagger URL instead. Storage service ports
 should not be opened to the public internet.
+
+### CI/CD pipeline
+
+`.github/workflows/deploy.yml` runs on every `main` commit:
+
+1. Restore, build and test the Functions, Gateway and test projects.
+2. Build and push versioned Docker Hub images
+   (`:functions-<sha>` / `:gateway-<sha>` plus `:latest`).
+3. SSH into the Azure VM and run `docker compose pull && docker compose up -d`
+   using the published image tags.
+
+Publishing requires the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` secrets.
+VM deployment requires the `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_DIRECTORY`,
+`DEPLOY_SSH_PRIVATE_KEY` and `DEPLOY_SSH_KNOWN_HOSTS` secrets.
 
 ## 9. Postman collection and testing
 
@@ -406,16 +428,17 @@ Test coverage should include:
 4. Persist each status update.
 
 The queue extension allows a maximum of five dequeue attempts. Failed messages
-are therefore eligible for poison-message handling by the Functions runtime.
+are therefore eligible for poison-message handling by the Functions runtime
+[5].
 
 ## 12. Design decisions and known deviations
 
 ### Blob Storage instead of Azure Files
 
 The original assessment design specified Azure File Share for staff documents.
-Azurite does not emulate Azure Files, so the implementation uses Blob Storage
-with the logical container name `staff-docs`. This keeps document operations
-testable in the local containerized environment.
+Azurite does not emulate Azure Files [3], so the implementation uses Blob
+Storage [2] with the logical container name `staff-docs`. This keeps document
+operations testable in the local containerized environment.
 
 ### Partial menu updates
 
