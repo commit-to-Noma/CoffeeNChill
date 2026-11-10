@@ -438,8 +438,7 @@ Storage account.
 
 - **Part 1 — Azure Functions and storage:** https://youtu.be/NKi6Atl44rE
 - **Part 2 — Queue Triggers and Docker Compose:** https://youtu.be/rxsnnCWlFBI
-- **Part 3 — Gateway, authentication and Azure VM deployment:** Add the
-  demonstration URL after uploading the revised video.
+- **Part 3 — Gateway, authentication and Azure VM deployment:** https://youtu.be/SH9xlbpqVW4
 
 ## 14. Team contributions
 
