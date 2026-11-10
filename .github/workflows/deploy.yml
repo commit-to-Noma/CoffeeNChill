@@ -146,7 +146,7 @@ jobs:
           set -euo pipefail
           cd "$DEPLOY_DIRECTORY"
           export FUNCTIONS_IMAGE GATEWAY_IMAGE
-          docker compose pull
-          docker compose up -d
-          docker compose ps
+          sudo -n docker-compose pull
+          sudo -n docker-compose up -d
+          sudo -n docker-compose ps
           REMOTE
