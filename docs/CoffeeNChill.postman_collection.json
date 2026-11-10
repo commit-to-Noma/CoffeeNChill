@@ -228,13 +228,25 @@
       "name": "Create Menu Item",
       "request": {
         "auth": {
-          "type": "noauth"
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{staffToken}}",
+              "type": "string"
+            }
+          ]
         },
         "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": " {\r\n  \"Category\": \"Hot Drinks\",\r\n  \"SKU\": \"COF-999\",\r\n  \"Name\": \"Espresso\",\r\n  \"Description\": \"Strong shot\",\r\n  \"Price\": 25.00,\r\n  \"IsAvailable\": true\r\n}"
+          "raw": "{\r\n  \"sku\": \"COF-1001\",\r\n  \"category\": \"Hot Drinks\",\r\n  \"name\": \"Order Test Coffee\",\r\n  \"description\": \"Temporary item for order queue testing\",\r\n  \"price\": 22.00,\r\n  \"isAvailable\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": {
           "raw": "{{baseUrl}}/api/menu",
@@ -332,16 +344,28 @@
       "name": "Update Menu Item",
       "request": {
         "auth": {
-          "type": "noauth"
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{staffToken}}",
+              "type": "string"
+            }
+          ]
         },
         "method": "PUT",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"Price\": 22.00\r\n}"
+          "raw": "{\r\n  \"price\": 25.00\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": {
-          "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/COF-999",
+          "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/ef0e90f0-133f-489c-9724-cb76389656b8",
           "host": [
             "{{baseUrl}}"
           ],
@@ -349,7 +373,7 @@
             "api",
             "menu",
             "Hot%20Drinks",
-            "COF-999"
+            "ef0e90f0-133f-489c-9724-cb76389656b8"
           ]
         }
       },
@@ -358,6 +382,16 @@
     {
       "name": "Upload Staff Document",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{staffToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [],
         "body": {
@@ -366,26 +400,25 @@
             {
               "key": "file",
               "type": "file",
-              "uuid": "b8989ca1-5697-4bca-bde6-7faa8d47a0d1",
-              "src": "/C:/Users/emeris/cldv6212-cldv6212-poe-Group9/cleaning-procedure.txt"
+              "src": [
+                "/C:/Users/emeris/source/repos/cldv6212-cldv6212-poe-Group9/cleaning-procedure.txt"
+              ]
             },
             {
               "key": "directoryName",
               "value": "manuals",
-              "type": "text",
-              "uuid": "bed34579-aa1e-427b-9386-14109019f07b"
+              "type": "text"
             }
           ]
         },
         "url": {
-          "raw": "{{baseUrl}}/api/documents/upload",
+          "raw": "{{baseUrl}}/api/documents",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
-            "documents",
-            "upload"
+            "documents"
           ]
         }
       },
@@ -394,6 +427,16 @@
     {
       "name": "List Staff Documents",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{staffToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [],
         "url": {
@@ -412,17 +455,26 @@
     {
       "name": "Download Staff Document ",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{staffToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/api/documents/download/cleaning-procedure.txt",
+          "raw": "{{baseUrl}}/api/documents/cleaning-procedure.txt",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
             "documents",
-            "download",
             "cleaning-procedure.txt"
           ]
         }
@@ -433,12 +485,19 @@
       "name": "Delete Menu Item",
       "request": {
         "auth": {
-          "type": "noauth"
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{staffToken}}",
+              "type": "string"
+            }
+          ]
         },
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/COF-999",
+          "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/ef0e90f0-133f-489c-9724-cb76389656b8",
           "host": [
             "{{baseUrl}}"
           ],
@@ -446,7 +505,7 @@
             "api",
             "menu",
             "Hot%20Drinks",
-            "COF-999"
+            "ef0e90f0-133f-489c-9724-cb76389656b8"
           ]
         }
       },
@@ -455,6 +514,16 @@
     {
       "name": "Delete Staff Document",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{staffToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "DELETE",
         "header": [],
         "url": {
@@ -483,7 +552,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"orderId\": \"ORD-1001\",\r\n  \"customerName\": \"Noma Ncube\",\r\n  \"selectedItemSKUs\": [\"CAP-001\", \"MUF-003\"],\r\n  \"totalPrice\": 89.50\r\n}",
+          "raw": "{\r\n  \"orderId\": \"ORD-1001\",\r\n  \"customerName\": \"Postman Test Customer\",\r\n  \"selectedItemSKUs\": [\r\n    \"COF-1001\"\r\n  ],\r\n  \"totalPrice\": 22.00\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -491,12 +560,10 @@
           }
         },
         "url": {
-          "raw": "http://localhost:7071/api/orders/queue",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/orders/queue",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "orders",
@@ -526,12 +593,10 @@
           }
         },
         "url": {
-          "raw": "http://localhost:7071/api/orders/queue",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/api/orders/queue",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "7071",
           "path": [
             "api",
             "orders",
@@ -544,11 +609,21 @@
     {
       "name": "Update Order Status",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{staffToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "PUT",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"orderId\": \"ORD-1001\",\r\n  \"status\": \"Preparing\"\r\n}",
+          "raw": "{\r\n  \"orderId\": \"ORD-1001\",\r\n  \"status\": \"Ready\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -572,10 +647,27 @@
     {
       "name": "Customer List Documents",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/api/documents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents"
+          ]
         }
       },
       "response": []
@@ -586,7 +678,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/api/documents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "documents"
+          ]
         }
       },
       "response": []
